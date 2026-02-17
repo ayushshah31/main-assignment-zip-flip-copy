@@ -1,0 +1,412 @@
+// WebShooter.cs
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class WebShooter : MonoBehaviour
+{
+    public Rigidbody2D rb;
+
+    [Header("Web Settings")]
+    public LineRenderer webLinePrefab;
+    public LayerMask webLayer;
+    public float maxDistance = 10f;
+    public float webLifetime = 10f;
+    public int maxActiveWebs = 10;
+
+    [Header("Ground Detection (shoot start point when on ground)")]
+    public float groundCheckDistance = 1f;
+    public LayerMask groundLayer;
+
+    private BoxCollider2D currentWeb;
+    public BoxCollider2D currentWebGetter => currentWeb;
+
+    private readonly List<BoxCollider2D> overlappingWebs = new List<BoxCollider2D>();
+    public List<BoxCollider2D> GetOverlappingWebs() => overlappingWebs;
+
+    private PlayerMovement pm;
+
+    public bool IgnoreWebDetection { get; private set; }
+    private float ignoreUntil;
+
+    // Block logic
+    private BoxCollider2D blockedWeb;
+    private float blockUntil;                 // used for jump (time-based)
+    private bool blockUntilExit;              // used for drop (exit-based)
+
+    // Jump: only re-pick when falling
+    private bool repickOnlyWhenFalling;
+
+    [System.Serializable]
+    public class WebLine
+    {
+        public GameObject webObject;
+        public LineRenderer lineRenderer;
+        public BoxCollider2D boxCollider;
+        public Vector2 startPoint;
+        public Vector2 endPoint;
+        public float spawnTime;
+        public float lifetime;
+        public bool IsExpired => Time.time > spawnTime + lifetime;
+    }
+
+    private readonly List<WebLine> activeWebs = new List<WebLine>();
+
+    void Awake()
+    {
+        pm = GetComponent<PlayerMovement>();
+        rb = GetComponent<Rigidbody2D>();
+
+        if (pm == null) pm = GetComponentInParent<PlayerMovement>();
+        if (rb == null) rb = GetComponentInParent<Rigidbody2D>();
+    }
+
+    void Update()
+    {
+        if (IgnoreWebDetection && Time.time >= ignoreUntil)
+            IgnoreWebDetection = false;
+
+        // When not ignoring: if we have overlaps but no current web, try to repick (respect blocks)
+        if (!IgnoreWebDetection && currentWeb == null)
+        {
+            // Drop case: don't repick the blocked web until we truly exited it
+            if (!blockUntilExit)
+            {
+                bool falling = rb != null && rb.linearVelocity.y <= 0f;
+                if (!repickOnlyWhenFalling || falling)
+                {
+                    RepickCurrentWebFromOverlaps();
+                    repickOnlyWhenFalling = false;
+                }
+            }
+        }
+
+        // Expire webs
+        for (int i = activeWebs.Count - 1; i >= 0; i--)
+        {
+            if (activeWebs[i].IsExpired)
+            {
+                DestroyWeb(activeWebs[i]);
+                activeWebs.RemoveAt(i);
+                CleanupDisconnectedWebs();
+            }
+        }
+    }
+
+    // ===== Detach APIs =====
+
+    // Drop: must EXIT the same web before it can be re-attached
+    public void DetachByDropDown()
+    {
+        blockedWeb = currentWeb;
+        blockUntilExit = true;   // <- key
+        blockUntil = 0f;
+
+        currentWeb = null;
+
+        // Do NOT ignore web detection for drop.
+        // We want to allow attaching to OTHER webs while falling.
+        IgnoreWebDetection = false;
+        ignoreUntil = 0f;
+    }
+
+    public void AttachToWeb(BoxCollider2D web)
+    {
+        if (web == null) return;
+
+        currentWeb = web;
+        if (!overlappingWebs.Contains(web))
+            overlappingWebs.Add(web);
+
+        IgnoreWebDetection = false;
+    }
+
+    // ===== Trigger handling =====
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        HandleWebTrigger(collision);
+    }
+
+    void OnTriggerStay2D(Collider2D collision)
+    {
+        // Important: keeps overlaps valid even when we detach while still inside trigger
+        HandleWebTrigger(collision);
+    }
+
+    void HandleWebTrigger(Collider2D collision)
+    {
+        if (!collision.CompareTag("Web")) return;
+
+        var web = collision.GetComponent<BoxCollider2D>();
+        if (web == null) return;
+
+        if (!overlappingWebs.Contains(web))
+            overlappingWebs.Add(web);
+
+        if (IgnoreWebDetection && Time.time < ignoreUntil) return;
+
+        if (IsWebBlocked(web)) return;
+
+        // If we currently have none, or we touched a different web, allow attach
+        if (currentWeb == null || currentWeb != web)
+            currentWeb = web;
+    }
+
+    void OnTriggerExit2D(Collider2D collision)
+    {
+        if (!collision.CompareTag("Web")) return;
+
+        var web = collision.GetComponent<BoxCollider2D>();
+        if (web == null) return;
+
+        overlappingWebs.Remove(web);
+
+        // Drop unlock: once we truly exit the blocked web, allow it again
+        if (blockUntilExit && blockedWeb == web)
+        {
+            blockUntilExit = false;
+            blockedWeb = null;
+        }
+
+        if (currentWeb == web)
+        {
+            currentWeb = null;
+            RepickCurrentWebFromOverlaps();
+        }
+
+        if (overlappingWebs.Count == 0)
+            currentWeb = null;
+    }
+
+    bool IsWebBlocked(BoxCollider2D web)
+    {
+        if (blockedWeb == null) return false;
+
+        // Drop: blocked until exit
+        if (blockUntilExit && web == blockedWeb) return true;
+
+        // Jump: blocked for time window
+        if (!blockUntilExit && Time.time < blockUntil && web == blockedWeb) return true;
+
+        return false;
+    }
+
+    void RepickCurrentWebFromOverlaps()
+    {
+        if (overlappingWebs == null || overlappingWebs.Count == 0) return;
+
+        BoxCollider2D best = null;
+        float bestD2 = float.PositiveInfinity;
+        Vector2 p = rb != null ? rb.position : (Vector2)transform.position;
+
+        for (int i = 0; i < overlappingWebs.Count; i++)
+        {
+            var w = overlappingWebs[i];
+            if (w == null) continue;
+            if (IsWebBlocked(w)) continue;
+
+            float d2 = ((Vector2)w.bounds.center - p).sqrMagnitude;
+            if (d2 < bestD2)
+            {
+                bestD2 = d2;
+                best = w;
+            }
+        }
+
+        if (best != null)
+            currentWeb = best;
+    }
+
+    // ===== Shooting =====
+
+    Vector2 GetGroundPosition()
+    {
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, groundLayer);
+        return hit.collider != null ? hit.point : (Vector2)transform.position;
+    }
+
+    public void OnShoot(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+
+        bool onWeb = currentWebGetter != null;
+        bool grounded = pm != null && pm.IsGrounded;
+        if (!grounded && !onWeb) return;
+
+        ShootWeb();
+    }
+
+    void ShootWeb()
+    {
+        if (Camera.main == null) return;
+        float shootYOffset = 0.05f; 
+
+        Vector2 startPoint =
+            (currentWeb != null)
+                ? rb.position + Vector2.up * shootYOffset
+                : GetGroundPosition() + Vector2.up * shootYOffset;
+
+        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        Vector2 toMouse = mousePos - startPoint;
+
+        float distToMouse = toMouse.magnitude;
+        if (distToMouse < 0.01f) return;
+
+        Vector2 direction = toMouse / distToMouse;
+        float distance = Mathf.Min(distToMouse, maxDistance);
+
+        RaycastHit2D[] hits = Physics2D.RaycastAll(startPoint, direction, distance, webLayer);
+
+        RaycastHit2D validHit = default;
+        bool found = false;
+
+        foreach (var hit in hits)
+        {
+            if (currentWeb != null && hit.collider == currentWeb)
+                continue;
+
+            if (hit.collider != null && hit.collider.CompareTag("Web"))
+                continue;
+
+            validHit = hit;
+            found = true;
+            break;
+        }
+
+        if (!found) return;
+
+        float offset = 0.02f;
+        Vector2 hitPoint = validHit.point + direction * offset;
+
+        if (currentWeb != null)
+        {
+            Vector2 center = currentWeb.transform.position;
+            float angleRad = currentWeb.transform.eulerAngles.z * Mathf.Deg2Rad;
+            Vector2 axis = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad)).normalized;
+
+            Vector2 toCenter = rb.position - center;
+            float t = Vector2.Dot(toCenter, axis);
+            Vector2 closest = center + axis * t;
+
+            startPoint = closest;
+        }
+        Debug.Log($"start={startPoint} hit={hitPoint} len={(hitPoint-startPoint).magnitude} hit={validHit.collider?.name}");
+        CreateWebLine(startPoint, hitPoint);
+    }
+
+    // ===== Web creation / cleanup =====
+
+    void CreateWebLine(Vector2 startPoint, Vector2 endPoint)
+    {
+        GameObject webObj = Instantiate(webLinePrefab.gameObject);
+        webObj.name = "WebLine";
+        webObj.tag = "Web";
+
+        LineRenderer lr = webObj.GetComponent<LineRenderer>();
+        lr.enabled = true;
+        lr.positionCount = 2;
+        lr.SetPosition(0, startPoint);
+        lr.SetPosition(1, endPoint);
+        Vector2 dir = endPoint - startPoint;
+        float length = dir.magnitude;
+
+        if (length < 0.05f)
+        {
+            Destroy(webObj);
+            return;
+        }
+
+        Vector2 center = startPoint + dir / 2f;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+
+        webObj.transform.SetPositionAndRotation(center, Quaternion.Euler(0, 0, angle));
+        webObj.transform.localScale = Vector3.one;
+
+        if (!webObj.TryGetComponent<BoxCollider2D>(out var box))
+            box = webObj.AddComponent<BoxCollider2D>();
+        Debug.DrawLine(startPoint, endPoint, Color.red, 2f);
+        box.size = new Vector2(length, 0.12f);
+        box.offset = Vector2.zero;
+        box.isTrigger = true;
+
+        WebLine web = new WebLine
+        {
+            webObject = webObj,
+            lineRenderer = lr,
+            boxCollider = box,
+            startPoint = startPoint,
+            endPoint = endPoint,
+            spawnTime = Time.time,
+            lifetime = webLifetime
+        };
+        activeWebs.Add(web);
+
+        if (activeWebs.Count > maxActiveWebs)
+        {
+            DestroyWeb(activeWebs[0]);
+            activeWebs.RemoveAt(0);
+            CleanupDisconnectedWebs();
+        }
+    }
+
+    void DestroyWeb(WebLine web)
+    {
+        if (web != null && web.webObject != null)
+            Destroy(web.webObject);
+    }
+
+    bool IsPointAnchored(Vector2 point, WebLine self)
+    {
+        float radius = 0.1f;
+        Collider2D[] hits = Physics2D.OverlapCircleAll(point, radius, webLayer);
+        foreach (var hit in hits)
+        {
+            if (hit.gameObject == self.webObject) continue;
+            return true;
+        }
+        return false;
+    }
+
+    bool IsWebAnchored(WebLine web)
+    {
+        bool startAnchored = IsPointAnchored(web.startPoint, web);
+        bool endAnchored = IsPointAnchored(web.endPoint, web);
+        return startAnchored && endAnchored;
+    }
+
+    void CleanupDisconnectedWebs()
+    {
+        bool removed;
+        do
+        {
+            removed = false;
+            for (int i = activeWebs.Count - 1; i >= 0; i--)
+            {
+                if (!IsWebAnchored(activeWebs[i]))
+                {
+                    DestroyWeb(activeWebs[i]);
+                    activeWebs.RemoveAt(i);
+                    removed = true;
+                }
+            }
+        } while (removed);
+    }
+
+    public void DestroyWebByCollider(BoxCollider2D box)
+    {
+        for (int i = activeWebs.Count - 1; i >= 0; i--)
+        {
+            if (activeWebs[i].boxCollider == box)
+            {
+                DestroyWeb(activeWebs[i]);
+                activeWebs.RemoveAt(i);
+                CleanupDisconnectedWebs();
+                return;
+            }
+        }
+
+        if (box != null)
+            Destroy(box.gameObject);
+    }
+}
