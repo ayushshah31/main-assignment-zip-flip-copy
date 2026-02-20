@@ -3,7 +3,7 @@ using UnityEngine;
 public class LavaHazard : MonoBehaviour
 {
     [Header("Damage Settings")]
-    private int damageAmount = 100;
+    private int damageAmount = 1;
     
     [Header("Visual Effects")]
     public float bubbleSpawnInterval = 0.3f;

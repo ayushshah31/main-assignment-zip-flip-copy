@@ -4,9 +4,9 @@ using UnityEngine.SceneManagement;
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health Settings")]
-    public int maxHealth = 100;
+    public int maxHealth = 3;
     [SerializeField]
-    private int currentHealth;
+    public int currentHealth;
     
     void Start()
     {

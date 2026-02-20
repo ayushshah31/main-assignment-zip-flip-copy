@@ -108,6 +108,23 @@ public class WebShooter : MonoBehaviour
         // We want to allow attaching to OTHER webs while falling.
         IgnoreWebDetection = false;
         ignoreUntil = 0f;
+
+        repickOnlyWhenFalling = false;
+    }
+
+    // Jump: short ignore + time-based block for same web + only repick when falling
+    public void DetachFromJump(float ignoreSeconds = 0.06f, float blockSameWebSeconds = 0.18f)
+    {
+        blockedWeb = currentWeb;
+        blockUntil = Time.time + blockSameWebSeconds;
+        blockUntilExit = false;
+
+        currentWeb = null;
+
+        IgnoreWebDetection = true;
+        ignoreUntil = Time.time + ignoreSeconds;
+
+        repickOnlyWhenFalling = true;
     }
 
     public void AttachToWeb(BoxCollider2D web)
@@ -119,6 +136,7 @@ public class WebShooter : MonoBehaviour
             overlappingWebs.Add(web);
 
         IgnoreWebDetection = false;
+        repickOnlyWhenFalling = false;
     }
 
     // ===== Trigger handling =====

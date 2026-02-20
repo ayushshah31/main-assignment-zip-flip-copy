@@ -160,6 +160,13 @@ public class PlayerMovement : MonoBehaviour
         _lastWeb = null;
     }
 
+    void DoDetachJump(float ignoreSeconds)
+    {
+        webShooter.DetachFromJump(ignoreSeconds, 0.18f);
+        _detachMoveLockUntil = Time.time + detachMoveLockSeconds;
+        _lastWeb = null;
+    }
+
     bool IsAngleInOtherHalf(float angleDeg) => !IsAngleInForwardHalf(angleDeg);
 
     void SwitchToMaxAngle(List<BoxCollider2D> webs)
@@ -247,6 +254,21 @@ public class PlayerMovement : MonoBehaviour
         vertical = input.y;
     }
 
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+
+        if (webShooter != null && webShooter.currentWebGetter != null)
+        {
+            DoDetachJump(0.06f); // a bit longer to avoid edge cases
+            Vector2 dir = new Vector2(horizontal, 1f).normalized;
+            rb.linearVelocity = dir * jumpForce;
+            return;
+        }
+
+        if (isGrounded)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+    }
 
 #if UNITY_EDITOR
     void OnDrawGizmosSelected()
