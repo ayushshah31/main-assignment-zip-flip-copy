@@ -10,12 +10,18 @@ public class WebCutter : MonoBehaviour
     [Tooltip("Seconds for a full round trip: left->right->left")]
     public float period = 3.0f;
 
+    [Header("Wall Detection")]
+    public LayerMask wallLayer;
+
     [Header("Refs")]
     public WebShooter webShooter;   // assign in inspector (recommended)
 
     Rigidbody2D rb;
+    Collider2D col;
     Vector2 a, b;
     float t0;
+
+    GravityAffected _gravAffected;
 
     void Awake()
     {
@@ -26,8 +32,16 @@ public class WebCutter : MonoBehaviour
         rb.freezeRotation = true;
         rb.bodyType = RigidbodyType2D.Kinematic;
 
+        col = GetComponent<Collider2D>();
+
         if (webShooter == null)
             webShooter = FindObjectOfType<WebShooter>();
+
+        _gravAffected = GetComponent<GravityAffected>();
+        if (_gravAffected == null)
+            _gravAffected = gameObject.AddComponent<GravityAffected>();
+
+        _gravAffected.OnAffectedByFlip += OnFlipAffected;
 
         t0 = Time.time;
     }
@@ -43,22 +57,58 @@ public class WebCutter : MonoBehaviour
 
         a = leftPoint.position;
         b = rightPoint.position;
+    }
 
-        // Force horizontal line if you want strictly horizontal patrol:
-        float y = a.y;
-        b.y = y;
-        a.y = y;
+    void OnDestroy()
+    {
+        if (_gravAffected != null)
+            _gravAffected.OnAffectedByFlip -= OnFlipAffected;
+    }
+
+    void OnFlipAffected(float newAngle)
+    {
+        float flipDelta = Mathf.DeltaAngle(_lastRespondedAngle, newAngle);
+        _lastRespondedAngle = newAngle;
+
+        Vector2 pivot = (a + b) * 0.5f;
+        a = RotatePointAround(a, pivot, flipDelta);
+        b = RotatePointAround(b, pivot, flipDelta);
+    }
+
+    float _lastRespondedAngle = 0f;
+
+    Vector2 RotatePointAround(Vector2 point, Vector2 pivot, float angleDeg)
+    {
+        float rad = angleDeg * Mathf.Deg2Rad;
+        Vector2 offset = point - pivot;
+        float cos = Mathf.Cos(rad);
+        float sin = Mathf.Sin(rad);
+        Vector2 rotated = new Vector2(
+            offset.x * cos - offset.y * sin,
+            offset.x * sin + offset.y * cos
+        );
+        return pivot + rotated;
     }
 
     void FixedUpdate()
     {
         if (period <= 0.01f) period = 0.01f;
 
-        // PingPong from 0..1..0 over a round-trip period
         float u = Mathf.PingPong((Time.time - t0) * (2f / period), 1f);
-        Vector2 p = Vector2.Lerp(a, b, u);
+        Vector2 target = Vector2.Lerp(a, b, u);
 
-        rb.MovePosition(p);
+        Vector2 current = rb.position;
+        Vector2 move = target - current;
+        float dist = move.magnitude;
+
+        if (dist > 0.001f && col != null)
+        {
+            RaycastHit2D hit = Physics2D.Raycast(current, move.normalized, dist, wallLayer);
+            if (hit.collider != null)
+                target = hit.point - move.normalized * 0.05f;
+        }
+
+        rb.MovePosition(target);
     }
 
     void TryCut(Collider2D col)
@@ -70,17 +120,15 @@ public class WebCutter : MonoBehaviour
         if (box == null) box = col.GetComponent<BoxCollider2D>();
         if (box == null) return;
 
-        // Use your existing WebShooter API to remove the web properly
         if (webShooter != null)
             webShooter.DestroyWebByCollider(box);
         else
-            Destroy(box.gameObject); // fallback
+            Destroy(box.gameObject);
     }
 
     void OnTriggerEnter2D(Collider2D other) => TryCut(other);
     void OnTriggerStay2D(Collider2D other)  => TryCut(other);
 
-    // If you decide to make cutter collider trigger=false and rely on collisions, keep this too:
     void OnCollisionEnter2D(Collision2D c) => TryCut(c.collider);
 
 #if UNITY_EDITOR
@@ -88,12 +136,9 @@ public class WebCutter : MonoBehaviour
     {
         if (leftPoint != null && rightPoint != null)
         {
-            Vector3 p0 = leftPoint.position;
-            Vector3 p1 = rightPoint.position;
-            p1.y = p0.y;
-            Gizmos.DrawLine(p0, p1);
-            Gizmos.DrawWireSphere(p0, 0.1f);
-            Gizmos.DrawWireSphere(p1, 0.1f);
+            Gizmos.DrawLine(leftPoint.position, rightPoint.position);
+            Gizmos.DrawWireSphere(leftPoint.position, 0.1f);
+            Gizmos.DrawWireSphere(rightPoint.position, 0.1f);
         }
     }
 #endif

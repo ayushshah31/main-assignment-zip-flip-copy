@@ -72,7 +72,7 @@ public class WebShooter : MonoBehaviour
             // Drop case: don't repick the blocked web until we truly exited it
             if (!blockUntilExit)
             {
-                bool falling = rb != null && rb.linearVelocity.y <= 0f;
+                bool falling = rb != null && Vector2.Dot(rb.linearVelocity, GravityManager.Instance.Down) >= 0f;
                 if (!repickOnlyWhenFalling || falling)
                 {
                     RepickCurrentWebFromOverlaps();
@@ -240,7 +240,7 @@ public class WebShooter : MonoBehaviour
 
     Vector2 GetGroundPosition()
     {
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, groundLayer);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, GravityManager.Instance.Down, groundCheckDistance, groundLayer);
         return hit.collider != null ? hit.point : (Vector2)transform.position;
     }
 
@@ -260,10 +260,11 @@ public class WebShooter : MonoBehaviour
         if (Camera.main == null) return;
         float shootYOffset = 0.05f; 
 
+        Vector2 upDir = GravityManager.Instance.Up;
         Vector2 startPoint =
             (currentWeb != null)
-                ? rb.position + Vector2.up * shootYOffset
-                : GetGroundPosition() + Vector2.up * shootYOffset;
+                ? rb.position + upDir * shootYOffset
+                : GetGroundPosition() + upDir * shootYOffset;
 
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Vector2 toMouse = mousePos - startPoint;
@@ -274,7 +275,10 @@ public class WebShooter : MonoBehaviour
         Vector2 direction = toMouse / distToMouse;
         float distance = Mathf.Min(distToMouse, maxDistance);
 
-        RaycastHit2D[] hits = Physics2D.RaycastAll(startPoint, direction, distance, webLayer);
+        // Cast against all solid layers (web-anchorable + ground) so the ray
+        // is blocked by non-sticky walls instead of passing through them.
+        LayerMask allSolid = webLayer | groundLayer;
+        RaycastHit2D[] hits = Physics2D.RaycastAll(startPoint, direction, distance, allSolid);
 
         RaycastHit2D validHit = default;
         bool found = false;
@@ -286,6 +290,10 @@ public class WebShooter : MonoBehaviour
 
             if (hit.collider != null && hit.collider.CompareTag("Web"))
                 continue;
+
+            // Non-anchorable surface (e.g. non-sticky wall): blocks the ray, no web
+            if (((1 << hit.collider.gameObject.layer) & webLayer) == 0)
+                break;
 
             validHit = hit;
             found = true;

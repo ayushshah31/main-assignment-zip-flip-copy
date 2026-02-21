@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Ground Check")]
     public float groundCheckRadius = 0.15f;
+    public float groundCheckOffset = 0.8f;
 
     [Header("Tuning")]
     public float detachMoveLockSeconds = 0.08f;
@@ -55,22 +56,23 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (groundCheck != null)
-        {
-            isGrounded = Physics2D.OverlapCircle(
-                groundCheck.position,
-                groundCheckRadius,
-                groundLayer
-            );
-        }
-        else isGrounded = false;
+        Vector2 checkPos = (Vector2)transform.position + GravityManager.Instance.Down * groundCheckOffset;
+        isGrounded = Physics2D.OverlapCircle(
+            checkPos,
+            groundCheckRadius,
+            groundLayer
+        );
     }
 
     void FixedUpdate()
     {
         if (!IsOnWeb)
         {
-            rb.linearVelocity = new Vector2(horizontal * moveSpeed, rb.linearVelocity.y);
+            var gm = GravityManager.Instance;
+            Vector2 right = gm.GetRight();
+            Vector2 down = gm.Down;
+            float gravityComponent = Vector2.Dot(rb.linearVelocity, down);
+            rb.linearVelocity = right * (horizontal * moveSpeed) + down * gravityComponent;
             return;
         }
 
@@ -145,7 +147,11 @@ public class PlayerMovement : MonoBehaviour
             _lastWeb = web;
         }
 
-        _webS += horizontal * webMoveSpeed * Time.fixedDeltaTime;
+        // Align A/D input with screen direction: if the web axis points
+        // opposite to screen-right (e.g. after 180° gravity flip), negate input
+        float dot = Vector2.Dot(_cachedAxis, GravityManager.Instance.GetRight());
+        float axisSign = (Mathf.Abs(dot) < 0.01f) ? 1f : Mathf.Sign(dot);
+        _webS += horizontal * axisSign * webMoveSpeed * Time.fixedDeltaTime;
         _webS = Mathf.Clamp(_webS, -_cachedHalfLen, _cachedHalfLen);
 
         Vector2 newPos = _cachedCenter + _cachedAxis * _webS;
@@ -258,23 +264,29 @@ public class PlayerMovement : MonoBehaviour
     {
         if (!context.performed) return;
 
+        var gm = GravityManager.Instance;
+
         if (webShooter != null && webShooter.currentWebGetter != null)
         {
             DoDetachJump(0.06f); // a bit longer to avoid edge cases
-            Vector2 dir = new Vector2(horizontal, 1f).normalized;
+            Vector2 dir = (gm.GetRight() * horizontal + gm.Up).normalized;
             rb.linearVelocity = dir * jumpForce;
             return;
         }
 
         if (isGrounded)
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        {
+            Vector2 right = gm.GetRight();
+            float horizontalSpeed = Vector2.Dot(rb.linearVelocity, right);
+            rb.linearVelocity = right * horizontalSpeed + gm.Up * jumpForce;
+        }
     }
 
 #if UNITY_EDITOR
     void OnDrawGizmosSelected()
     {
-        if (groundCheck != null)
-            Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+        Vector2 checkPos = (Vector2)transform.position + Vector2.down * groundCheckOffset;
+        Gizmos.DrawWireSphere(checkPos, groundCheckRadius);
     }
 #endif
 }
