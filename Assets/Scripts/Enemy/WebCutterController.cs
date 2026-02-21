@@ -20,6 +20,9 @@ public class WebCutterController : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
+
+        if (webShooter == null)
+            webShooter = FindFirstObjectByType<WebShooter>();
     }
 
     void Start()
@@ -52,8 +55,7 @@ public class WebCutterController : MonoBehaviour
         if (box == null) box = col.GetComponent<BoxCollider2D>();
         if (box == null) return;
 
-        if (webShooter != null) webShooter.DestroyWebByCollider(box);
-        else Destroy(box.gameObject);
+       webShooter.DestroyWebByCollider(box);
     }
 
     void OnTriggerEnter2D(Collider2D other) => TryCut(other);

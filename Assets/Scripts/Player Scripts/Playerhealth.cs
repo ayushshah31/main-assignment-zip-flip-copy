@@ -10,7 +10,6 @@ public class PlayerHealth : MonoBehaviour
     public int currentHealth;
 
     [Header("UI - drag from Hierarchy")]
-    public Text livesText;
     public GameObject gameOverPanel;
 
     [Header("Respawn")]
@@ -26,7 +25,6 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = maxHealth;
         rb = GetComponent<Rigidbody2D>();
         startPosition = respawnPoint != null ? respawnPoint.position : transform.position;
-        UpdateUI();
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
     }
 
@@ -36,7 +34,6 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth -= damage;
         Debug.Log("Player Health: " + currentHealth + "/" + maxHealth);
-        UpdateUI();
 
         if (currentHealth <= 0)
             GameOver();
@@ -79,17 +76,5 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log("Player died! Game Over.");
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
         Time.timeScale = 0f;
-    }
-
-    void UpdateUI()
-    {
-        if (livesText != null)
-            livesText.text = "Lives: " + currentHealth;
-    }
-
-    public void RestartGame()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

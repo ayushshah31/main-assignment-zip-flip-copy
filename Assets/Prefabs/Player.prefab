@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 6759448788587360602}
   - component: {fileID: 7549928233024459878}
   - component: {fileID: 2840591705318359501}
-  - component: {fileID: 5092008158955663462}
+  - component: {fileID: 5683639726607243010}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -227,6 +227,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: ddd91798-1bdc-47af-8722-d913afd8f416
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2840591705318359501}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: OnJump
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 60e7da2b-1216-4bc7-8a71-2515d8aa0437
+    m_ActionName: 'Player/Jump[/Keyboard/space]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -428,14 +444,15 @@ MonoBehaviour:
   groundCheck: {fileID: 3796173127129793515}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 136
   moveSpeed: 4
   jumpForce: 5
   webMoveSpeed: 3
   groundCheckRadius: 0.15
+  groundCheckOffset: 0.8
   detachMoveLockSeconds: 0.08
   forwardIsRight: 1
---- !u!114 &5092008158955663462
+--- !u!114 &5683639726607243010
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -444,12 +461,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 6325656508910937771}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f21782055cf9c14ab04ecabaa61db95, type: 3}
+  m_Script: {fileID: 11500000, guid: ddd9dec0131449b4e8dbf05101fef505, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxLives: 3
-  currentLives: 0
-  livesText: {fileID: 0}
+  maxHealth: 3
+  currentHealth: 0
   gameOverPanel: {fileID: 0}
   respawnPoint: {fileID: 0}
 --- !u!1 &6492906521687646451

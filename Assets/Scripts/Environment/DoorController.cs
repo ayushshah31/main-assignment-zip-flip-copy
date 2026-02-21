@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
+
 
 public class DoorController : MonoBehaviour
 {
@@ -8,15 +10,13 @@ public class DoorController : MonoBehaviour
     public int keysRequired = 1;
 
     [Header("UI - drag from Hierarchy")]
-    public Text messageText;
+
     public GameObject messagePanel;
     public float messageDuration = 3f;
 
-    [Header("Next Level")]
-    public bool loadNextLevel = true;
-    public float loadDelay = 2f;
+    public GameObject completedPanel;
 
-    public static int keysCollected = 0;
+    public int keysCollected = 0;
 
     void Start()
     {
@@ -31,8 +31,7 @@ public class DoorController : MonoBehaviour
 
         if (keysCollected >= keysRequired)
         {
-            ShowMessage("Level Complete! You passed!");
-            if (loadNextLevel) Invoke(nameof(LoadNext), loadDelay);
+            GameCompleted();
         }
         else
         {
@@ -45,7 +44,8 @@ public class DoorController : MonoBehaviour
     void ShowMessage(string msg)
     {
         if (messagePanel != null) messagePanel.SetActive(true);
-        if (messageText  != null) messageText.text = msg;
+        TextMeshProUGUI messagePanelText = messagePanel.GetComponentInChildren<TextMeshProUGUI>();
+        messagePanelText.text = msg;
     }
 
     void HideMessage()
@@ -53,13 +53,10 @@ public class DoorController : MonoBehaviour
         if (messagePanel != null) messagePanel.SetActive(false);
     }
 
-    void LoadNext()
+      void GameCompleted()
     {
-        Time.timeScale = 1f;
-        int next = SceneManager.GetActiveScene().buildIndex + 1;
-        if (next < SceneManager.sceneCountInBuildSettings)
-            SceneManager.LoadScene(next);
-        else
-            SceneManager.LoadScene(0);
+        Debug.Log("Level Completed");
+        if (completedPanel != null) completedPanel.SetActive(true);
+        Time.timeScale = 0f;
     }
 }

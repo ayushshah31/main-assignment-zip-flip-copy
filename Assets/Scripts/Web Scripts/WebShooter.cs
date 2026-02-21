@@ -411,6 +411,8 @@ public class WebShooter : MonoBehaviour
             {
                 if (!IsWebAnchored(activeWebs[i]))
                 {
+                    Debug.Log("Destroying web: " + i);
+
                     DestroyWeb(activeWebs[i]);
                     activeWebs.RemoveAt(i);
                     removed = true;
@@ -427,7 +429,9 @@ public class WebShooter : MonoBehaviour
             {
                 DestroyWeb(activeWebs[i]);
                 activeWebs.RemoveAt(i);
+                Debug.Log("CleanUp call: " + i);
                 CleanupDisconnectedWebs();
+
                 return;
             }
         }
@@ -435,4 +439,20 @@ public class WebShooter : MonoBehaviour
         if (box != null)
             Destroy(box.gameObject);
     }
+
+    void OnDrawGizmos()
+{
+    if (activeWebs == null) return;
+
+    foreach (var web in activeWebs)
+    {
+        bool startAnchored = IsPointAnchored(web.startPoint, web);
+        Gizmos.color = startAnchored ? Color.green : Color.red;
+        Gizmos.DrawSphere(web.startPoint, 0.05f);
+
+        bool endAnchored = IsPointAnchored(web.endPoint, web);
+        Gizmos.color = endAnchored ? Color.green : Color.red;
+        Gizmos.DrawSphere(web.endPoint, 0.05f);
+    }
+}
 }

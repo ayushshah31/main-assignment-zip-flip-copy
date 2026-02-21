@@ -21,6 +21,10 @@ public class MonsterController : MonoBehaviour
     public string spikeTag = "Spike";
     public string lavaTag = "LavaHazard";
 
+    [Header("Web Cutting")]
+    public string webTag = "Web";
+    public WebShooter webShooter;
+
     Rigidbody2D rb;
     Collider2D col;
     SpriteRenderer sr;
@@ -34,6 +38,9 @@ public class MonsterController : MonoBehaviour
         col = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
         rb.freezeRotation = true;
+
+        if (webShooter == null)
+            webShooter = FindFirstObjectByType<WebShooter>();
     }
 
     void FixedUpdate()
@@ -132,4 +139,19 @@ public class MonsterController : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    void TryCut(Collider2D col)
+    {
+        if (col == null) return;
+        if (!col.CompareTag(webTag)) return;
+
+        BoxCollider2D box = col as BoxCollider2D;
+        if (box == null) box = col.GetComponent<BoxCollider2D>();
+        if (box == null) return;
+
+       webShooter.DestroyWebByCollider(box);
+    }
+
+    void OnTriggerEnter2D(Collider2D other) => TryCut(other);
+    void OnTriggerStay2D(Collider2D other) => TryCut(other);
 }
