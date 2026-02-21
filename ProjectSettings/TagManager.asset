@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - Web
+  - Key
+  - Enemy
+  - Spike
+  - LavaHazard
   layers:
   - Default
   - TransparentFX
@@ -14,8 +18,8 @@ TagManager:
   - UI
   - Web
   - Ground
-  - 
-  - 
+  - Enemy
+  - Hazard
   - 
   - 
   - 

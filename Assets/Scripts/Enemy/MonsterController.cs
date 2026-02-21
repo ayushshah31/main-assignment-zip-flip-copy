@@ -1,98 +1,135 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Collider2D))]
 public class MonsterController : MonoBehaviour
 {
     [Header("Movement")]
     public float moveSpeed = 2f;
 
-    [Header("Patrol - Simple Mode")]
-    public float patrolRange = 3f;
+    [Header("Detection")]
+    public LayerMask groundMask;
+    public float groundCheckDist = 0.08f;
+    public float wallCheckDist = 0.18f;
+    public float edgeCheckDist = 0.35f;
 
-    private Rigidbody2D rb;
-    private SpriteRenderer sr;
-    private int dir = 1;
+    [Header("Turn Control")]
+    public float turnCooldown = 0.15f;
 
-    // Patrol state (world-space)
-    private Vector2 patrolCenter;
-    private Vector2 patrolDir;   // direction of patrol axis, rotates on visible flip
+    [Header("Tags")]
+    public string playerTag = "Player";
+    public string spikeTag = "Spike";
+    public string lavaTag = "LavaHazard";
 
-    private GravityAffected _gravAffected;
-    private float _lastRespondedAngle = 0f;
+    Rigidbody2D rb;
+    Collider2D col;
+    SpriteRenderer sr;
+
+    int dir = 1;
+    float turnCdTimer = 0f;
 
     void Awake()
     {
-        _gravAffected = GetComponent<GravityAffected>();
-        if (_gravAffected == null)
-            _gravAffected = gameObject.AddComponent<GravityAffected>();
-
-        _gravAffected.OnAffectedByFlip += OnFlipAffected;
-    }
-
-    void Start()
-    {
         rb = GetComponent<Rigidbody2D>();
+        col = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
         rb.freezeRotation = true;
-        patrolCenter = transform.position;
-        patrolDir = Vector2.right;
     }
 
-    void OnDestroy()
+    void FixedUpdate()
     {
-        if (_gravAffected != null)
-            _gravAffected.OnAffectedByFlip -= OnFlipAffected;
-    }
+        Vector2 down = GravityManager.Instance.Down.normalized;
+        Vector2 right = new Vector2(-down.y, down.x);
 
-    void OnFlipAffected(float newAngle)
-    {
-        float flipDelta = Mathf.DeltaAngle(_lastRespondedAngle, newAngle);
-        _lastRespondedAngle = newAngle;
+        // Grounded gate: only patrol when touching ground.
+        if (!IsGrounded(down)) return;
 
-        // Rotate patrol direction and center around current position
-        patrolDir = RotateVector(patrolDir, flipDelta);
-        patrolCenter = RotatePointAround(patrolCenter, (Vector2)transform.position, flipDelta);
-    }
+        if (turnCdTimer > 0f) turnCdTimer -= Time.fixedDeltaTime;
 
-    Vector2 RotateVector(Vector2 v, float angleDeg)
-    {
-        float rad = angleDeg * Mathf.Deg2Rad;
-        float cos = Mathf.Cos(rad);
-        float sin = Mathf.Sin(rad);
-        return new Vector2(v.x * cos - v.y * sin, v.x * sin + v.y * cos);
-    }
+        // Decide turning first: avoid "set velocity then immediately flip" problem.
+        Vector2 fwd = right * dir;
 
-    Vector2 RotatePointAround(Vector2 point, Vector2 pivot, float angleDeg)
-    {
-        return pivot + RotateVector(point - pivot, angleDeg);
-    }
+        bool hitWall = HitWallUpperBody(fwd, down);
+        bool hasGround = HasGroundAhead(fwd, down);
 
-    void Update()
-    {
-        // Project position onto patrol axis
-        float pos = Vector2.Dot((Vector2)transform.position - patrolCenter, patrolDir);
-
-        if (pos >= patrolRange) dir = -1;
-        if (pos <= -patrolRange) dir = 1;
-
-        // Movement along patrol direction + preserve gravity component
-        Vector2 down = GravityManager.Instance.Down;
-        float gravityComponent = Vector2.Dot(rb.linearVelocity, down);
-        rb.linearVelocity = patrolDir * (dir * moveSpeed) + down * gravityComponent;
-
-        if (sr != null)
-            sr.flipX = (dir == -1);
-    }
-
-    void OnCollisionEnter2D(Collision2D col)
-    {
-        // Turn around if hitting a wall (check normal against patrol direction)
-        if (Mathf.Abs(Vector2.Dot(col.contacts[0].normal, patrolDir)) > 0.5f)
-            dir *= -1;
-
-        if (col.collider.CompareTag("Player"))
+        if (turnCdTimer <= 0f && (hitWall || !hasGround))
         {
-            PlayerHealth ph = col.collider.GetComponent<PlayerHealth>();
+            dir *= -1;
+            turnCdTimer = turnCooldown;
+            fwd = right * dir;
+        }
+
+        // Apply tangent patrol speed; keep gravity-axis velocity.
+        Vector2 v = rb.linearVelocity;
+        float gComp = Vector2.Dot(v, down);
+        rb.linearVelocity = fwd * moveSpeed + down * gComp;
+
+        if (sr != null) sr.flipX = (dir == -1);
+    }
+
+    bool IsGrounded(Vector2 down)
+    {
+        Bounds b = col.bounds;
+        Vector2 origin = (Vector2)b.center + down * (ExtentAlong(b, down) + 0.01f);
+
+        Debug.DrawRay(origin, down * groundCheckDist, Color.green);
+        return Physics2D.Raycast(origin, down, groundCheckDist, groundMask).collider != null;
+    }
+
+    bool HitWallUpperBody(Vector2 fwd, Vector2 down)
+    {
+        Bounds b = col.bounds;
+
+        // Cast from upper-front area so we don't hit the floor.
+        float extFwd = ExtentAlong(b, fwd);
+        float extDown = ExtentAlong(b, down);
+
+        Vector2 origin = (Vector2)b.center
+                         + fwd.normalized * (extFwd + 0.01f)
+                         - down.normalized * (extDown * 0.35f);
+
+        Debug.DrawRay(origin, fwd.normalized * wallCheckDist, Color.red);
+
+        return Physics2D.Raycast(origin, fwd, wallCheckDist, groundMask).collider != null;
+    }
+
+    bool HasGroundAhead(Vector2 fwd, Vector2 down)
+    {
+        Bounds b = col.bounds;
+
+        float extFwd = ExtentAlong(b, fwd);
+        float extDown = ExtentAlong(b, down);
+
+        // Front-foot: forward + down outside collider.
+        Vector2 origin = (Vector2)b.center
+                         + fwd.normalized * (extFwd + 0.01f)
+                         + down.normalized * (extDown + 0.01f);
+
+        Debug.DrawRay(origin, down.normalized * edgeCheckDist, Color.blue);
+
+        return Physics2D.Raycast(origin, down, edgeCheckDist, groundMask).collider != null;
+    }
+
+    float ExtentAlong(Bounds b, Vector2 dir)
+    {
+        Vector2 a = new Vector2(Mathf.Abs(dir.x), Mathf.Abs(dir.y));
+        return b.extents.x * a.x + b.extents.y * a.y;
+    }
+
+    void OnCollisionEnter2D(Collision2D c)
+    {
+        Collider2D other = c.collider;
+        if (other == null) return;
+
+        if (other.CompareTag(playerTag))
+        {
+            PlayerHealth ph = other.GetComponent<PlayerHealth>();
             if (ph != null) ph.TakeDamage(1);
+        }
+
+        if (other.CompareTag(spikeTag) || other.CompareTag(lavaTag))
+        {
+            Destroy(gameObject);
         }
     }
 }
