@@ -16,6 +16,9 @@ public class GravityManager : MonoBehaviour
     public float CurrentAngle { get; private set; } = 0f;
     public float RemainingTime { get; private set; }
 
+    // Pre-rolled next flip delta (+90 or -90)
+    private float _nextDelta;
+
     public Vector2 Down
     {
         get
@@ -46,6 +49,18 @@ public class GravityManager : MonoBehaviour
         }
     }
 
+    public string NextDirectionLabel
+    {
+        get
+        {
+            float next = ((CurrentAngle + _nextDelta) % 360f + 360f) % 360f;
+            if (next < 1f) return "Down";
+            if (next < 91f) return "Right";
+            if (next < 181f) return "Up";
+            return "Left";
+        }
+    }
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -59,6 +74,7 @@ public class GravityManager : MonoBehaviour
     void Start()
     {
         RemainingTime = flipInterval;
+        RollNextDelta();
         ApplyGravity();
     }
 
@@ -74,12 +90,17 @@ public class GravityManager : MonoBehaviour
 
     void DoFlip()
     {
-        float delta = (UnityEngine.Random.value < 0.5f) ? 90f : -90f;
-        CurrentAngle += delta;
+        CurrentAngle += _nextDelta;
         CurrentAngle = ((CurrentAngle % 360f) + 360f) % 360f;
 
         ApplyGravity();
         OnGravityFlip?.Invoke(CurrentAngle);
+        RollNextDelta();
+    }
+
+    void RollNextDelta()
+    {
+        _nextDelta = (UnityEngine.Random.Range(0, 2) == 0) ? 90f : -90f;
     }
 
     void ApplyGravity()

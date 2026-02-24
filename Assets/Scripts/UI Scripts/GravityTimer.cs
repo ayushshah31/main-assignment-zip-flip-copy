@@ -10,10 +10,10 @@ public class GravityTimer : MonoBehaviour
         if (GravityManager.Instance == null) return;
 
         float remaining = GravityManager.Instance.RemainingTime;
-        string direction = GravityManager.Instance.DirectionLabel;
+        string direction = GravityManager.Instance.NextDirectionLabel;
 
         int minutes = Mathf.FloorToInt(remaining / 60);
         int seconds = Mathf.FloorToInt(remaining % 60);
-        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds) + " " + direction;
+        timerText.text = string.Format("{0:00}:{1:00} -> {2}", minutes, seconds, direction);
     }
 }
