@@ -6,6 +6,9 @@ using UnityEngine.InputSystem;
 public class WebShooter : MonoBehaviour
 {
     public Rigidbody2D rb;
+    [Header ("Message Settings")]
+
+    public MessagePopUp messagePopUp;
 
     [Header("Web Settings")]
     public LineRenderer webLinePrefab;
@@ -13,6 +16,7 @@ public class WebShooter : MonoBehaviour
     public float maxDistance = 10f;
     public float webLifetime = 10f;
     public int maxActiveWebs = 10;
+    public float minDistance = 0.2f;
 
     [Header("Ground Detection (shoot start point when on ground)")]
     public float groundCheckDistance = 1f;
@@ -291,9 +295,18 @@ public class WebShooter : MonoBehaviour
             if (hit.collider != null && hit.collider.CompareTag("Web"))
                 continue;
 
+            if (hit.distance < minDistance)
+                continue;
+
             // Non-anchorable surface (e.g. non-sticky wall): blocks the ray, no web
             if (((1 << hit.collider.gameObject.layer) & webLayer) == 0)
+            {
+                messagePopUp.messageTxt = "Non Stick Wall";
+                messagePopUp.messageDuration = 3f;
+                messagePopUp.MsgPopUp();
                 break;
+            }
+                
 
             validHit = hit;
             found = true;

@@ -5,6 +5,10 @@ public class GravityManager : MonoBehaviour
 {
     public static GravityManager Instance { get; private set; }
 
+    [Header ("Message Settings")]
+    public MessagePopUp messagePopUp;
+    private int lastTimeShown = -1;
+
     [Header("Timer")]
     public float flipInterval = 30f;
 
@@ -81,10 +85,27 @@ public class GravityManager : MonoBehaviour
     void Update()
     {
         RemainingTime -= Time.deltaTime;
+        int timeLeft = Mathf.FloorToInt(RemainingTime);
+
+        if (timeLeft <= 10 && timeLeft >= 0 && timeLeft != lastTimeShown)
+        {
+
+            messagePopUp.messageTxt = 
+                string.Format("Gravity Flip in {0}s", timeLeft);
+
+            messagePopUp.messageDuration = 1f;
+            messagePopUp.messageColor = Color.red;
+            messagePopUp.MsgPopUp();
+
+            lastTimeShown = timeLeft;
+        }
+
+
         if (RemainingTime <= 0f)
         {
             DoFlip();
             RemainingTime = flipInterval;
+            lastTimeShown = -1; 
         }
     }
 
