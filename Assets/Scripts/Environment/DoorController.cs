@@ -1,62 +1,179 @@
+using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
-
+using UnityEngine.UI;
 
 public class DoorController : MonoBehaviour
 {
-    [Header("Key Requirement")]
-    public int keysRequired = 1;
+    public enum DoorType
+    {
+        Bonus,
+        NextLevel
+    }
 
-    [Header("UI - drag from Hierarchy")]
+    [Header("Door Settings")]
+    public DoorType doorType = DoorType.NextLevel;
+    public int keyCost = 3;
+    public string nextSceneName = "Level2";
 
+    [Header("Key Inventory")]
+    public KeyInventory keyInventory;
+
+    [Header("Confirm UI")]
+    public GameObject confirmPanel;
+    public TextMeshProUGUI confirmText;
+    public Button yesButton;
+    public Button noButton;
+
+    [Header("Message UI")]
     public GameObject messagePanel;
     public float messageDuration = 3f;
 
-    public GameObject completedPanel;
-
-    public int keysCollected = 0;
+    private bool playerInside = false;
+    private bool promptShowing = false;
 
     void Start()
     {
-        keysCollected = 0;
-        GetComponent<Collider2D>().isTrigger = true;
-        if (messagePanel != null) messagePanel.SetActive(false);
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null)
+        {
+            col.isTrigger = true;
+        }
+
+        if (confirmPanel != null)
+        {
+            confirmPanel.SetActive(false);
+        }
+
+        if (messagePanel != null)
+        {
+            messagePanel.SetActive(false);
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
 
-        if (keysCollected >= keysRequired)
+        playerInside = true;
+
+        if (promptShowing) return;
+        if (keyInventory == null) return;
+
+        if (!keyInventory.CanSpend(keyCost))
         {
-            GameCompleted();
+            return;
         }
-        else
+
+        ShowConfirm();
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (!other.CompareTag("Player")) return;
+
+        playerInside = false;
+
+        if (promptShowing)
         {
-            int remaining = keysRequired - keysCollected;
-            ShowMessage("You need " + remaining + " more key(s) to open this door!");
-            Invoke(nameof(HideMessage), messageDuration);
+            HideConfirm();
         }
     }
 
-    void ShowMessage(string msg)
+    void ShowConfirm()
     {
-        if (messagePanel != null) messagePanel.SetActive(true);
-        TextMeshProUGUI messagePanelText = messagePanel.GetComponentInChildren<TextMeshProUGUI>();
-        messagePanelText.text = msg;
+        if (confirmPanel != null)
+        {
+            confirmPanel.SetActive(true);
+        }
+
+        if (confirmText != null)
+        {
+            confirmText.text = "Spend " + keyCost + " keys to open this door?";
+        }
+
+        if (yesButton != null)
+        {
+            yesButton.onClick.RemoveAllListeners();
+            yesButton.onClick.AddListener(OnYesClicked);
+        }
+
+        if (noButton != null)
+        {
+            noButton.onClick.RemoveAllListeners();
+            noButton.onClick.AddListener(OnNoClicked);
+        }
+
+        promptShowing = true;
     }
 
-    void HideMessage()
+    void HideConfirm()
     {
-        if (messagePanel != null) messagePanel.SetActive(false);
+        if (confirmPanel != null)
+        {
+            confirmPanel.SetActive(false);
+        }
+
+        promptShowing = false;
     }
 
-      void GameCompleted()
+    void OnYesClicked()
     {
-        Debug.Log("Level Completed");
-        if (completedPanel != null) completedPanel.SetActive(true);
-        Time.timeScale = 0f;
+        if (!playerInside)
+        {
+            HideConfirm();
+            return;
+        }
+
+        if (keyInventory == null)
+        {
+            HideConfirm();
+            return;
+        }
+
+        if (!keyInventory.SpendKeys(keyCost))
+        {
+            HideConfirm();
+            return;
+        }
+
+        HideConfirm();
+
+        if (doorType == DoorType.Bonus)
+        {
+            StartCoroutine(ShowBonusMessage());
+        }
+        else if (doorType == DoorType.NextLevel)
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(nextSceneName);
+        }
+    }
+
+    void OnNoClicked()
+    {
+        HideConfirm();
+    }
+
+    IEnumerator ShowBonusMessage()
+    {
+        if (messagePanel != null)
+        {
+            messagePanel.SetActive(true);
+
+            TextMeshProUGUI textComp = messagePanel.GetComponentInChildren<TextMeshProUGUI>();
+            if (textComp != null)
+            {
+                textComp.text = "Empty Bonus Room XD";
+            }
+        }
+
+        yield return new WaitForSeconds(messageDuration);
+
+        if (messagePanel != null)
+        {
+            messagePanel.SetActive(false);
+        }
     }
 }
