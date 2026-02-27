@@ -392,8 +392,13 @@ public class WebShooter : MonoBehaviour
     void DestroyWeb(WebLine web)
     {
         if (web != null && web.webObject != null)
+        {
+            WebHealth wh = web.webObject.GetComponent<WebHealth>();
+            if (wh != null && !wh.TryHit())
+                return; // web survived
             Destroy(web.webObject);
-    }
+        }
+    }   
 
     bool IsPointAnchored(Vector2 point, WebLine self)
     {
@@ -414,6 +419,7 @@ public class WebShooter : MonoBehaviour
         return startAnchored && endAnchored;
     }
 
+
     void CleanupDisconnectedWebs()
     {
         bool removed;
@@ -425,7 +431,9 @@ public class WebShooter : MonoBehaviour
                 if (!IsWebAnchored(activeWebs[i]))
                 {
                     Debug.Log("Destroying web: " + i);
-
+                    WebHealth wh = activeWebs[i].webObject?.GetComponent<WebHealth>();
+                    if (wh != null && !wh.TryHit())
+                        continue; // web survived, skip removal
                     DestroyWeb(activeWebs[i]);
                     activeWebs.RemoveAt(i);
                     removed = true;

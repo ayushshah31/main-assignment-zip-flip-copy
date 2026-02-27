@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -7047308033509674678}
   - component: {fileID: -3180481407463938103}
   - component: {fileID: -6969398164645665661}
+  - component: {fileID: 6791864182027532511}
   m_Layer: 10
   m_Name: WebLinePrefab
   m_TagString: Web
@@ -277,3 +278,15 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6791864182027532511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7801879897282856197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e219a07eacae17146a0aecbbdaff91ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WebHealth

@@ -1,0 +1,41 @@
+using System.Collections;
+using UnityEngine;
+
+public class WebStrengthPowerup : MonoBehaviour
+{
+    [Header("Powerup Settings")]
+    public int hitsRequired = 3;
+    public float powerupDuration = 15f;
+    public Color powerupColor = Color.cyan;
+
+    private static Coroutine activeTimer;
+    private static MonoBehaviour runner;
+
+    void Start()
+    {
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        if (sr != null) sr.color = powerupColor;
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null) col.isTrigger = true;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!other.CompareTag("Player")) return;
+        if (activeTimer != null && runner != null)
+            runner.StopCoroutine(activeTimer);
+        WebHealth.webHitsRequired = hitsRequired;
+        Debug.Log("Powerup collected! Webs now take " + hitsRequired + " hits");
+        runner = other.GetComponent<MonoBehaviour>();
+        if (runner != null)
+            activeTimer = runner.StartCoroutine(ExpireAfter(powerupDuration));
+        Destroy(gameObject);
+    }
+
+    IEnumerator ExpireAfter(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        WebHealth.webHitsRequired = 1;
+        Debug.Log("Powerup expired");
+    }
+}
