@@ -5,7 +5,7 @@ public class WebStrengthPowerup : MonoBehaviour
 {
     [Header("Powerup Settings")]
     public int hitsRequired = 3;
-    public float powerupDuration = 15f;
+    public float powerupDuration = 30f;
     public Color powerupColor = Color.cyan;
 
     private static Coroutine activeTimer;

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8953769261806614322}
   - component: {fileID: 6070403712060179070}
   - component: {fileID: 7624014550026582074}
+  - component: {fileID: 2848281128942947219}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -105,12 +106,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ef389266306ccc4497ed552df213236, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorController
-  keysRequired: 1
-  messageText: {fileID: 0}
+  doorType: 1
+  keyCost: 3
+  nextSceneName: Level 2
+  keyInventory: {fileID: 0}
+  confirmPanel: {fileID: 0}
+  confirmText: {fileID: 0}
+  yesButton: {fileID: 0}
+  noButton: {fileID: 0}
   messagePanel: {fileID: 0}
   messageDuration: 3
-  loadNextLevel: 1
-  loadDelay: 2
+  messagePopUp: {fileID: 0}
 --- !u!61 &7624014550026582074
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -157,3 +163,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &2848281128942947219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8224509904886979316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f00113428e9edc349bdf0b0125bca7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FinishPoint

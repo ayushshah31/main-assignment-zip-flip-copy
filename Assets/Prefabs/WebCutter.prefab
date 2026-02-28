@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1925575448222644703}
   - component: {fileID: 1471062682358909691}
   - component: {fileID: 7104652739675834699}
-  - component: {fileID: 1644886006313393896}
+  - component: {fileID: 3711380182890914809}
   m_Layer: 0
   m_Name: WebCutter
   m_TagString: Untagged
@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1292879007693656235}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.5, y: -10.45, z: 0}
   m_LocalScale: {x: 1.2, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
@@ -169,7 +169,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1644886006313393896
+--- !u!114 &3711380182890914809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -181,10 +181,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5091807c986ce8428e45591a1d90652, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebCutterController
-  speed: 1.5
-  patrolRange: 5
+  speed: 2
+  patrolRange: 3
   webTag: Web
-  webShooter: {fileID: 0}
 --- !u!1 &4037883629684964086
 GameObject:
   m_ObjectHideFlags: 0

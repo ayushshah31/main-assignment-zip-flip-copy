@@ -90,7 +90,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
-  m_Color: {r: 0.6040728, g: 0.21097177, b: 0.93962264, a: 1}
+  m_Color: {r: 0.0043787193, g: 0.7735849, b: 0.012227941, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -417,17 +417,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebShooter
   rb: {fileID: 1860118579696350769}
+  messagePopUp: {fileID: 0}
   webLinePrefab: {fileID: 2556577573024782022, guid: 88a3a95a4f581b44b91e037b841e42f1, type: 3}
   webLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 1032
   maxDistance: 8
   webLifetime: 10
   maxActiveWebs: 10
+  minDistance: 2
   groundCheckDistance: 1
   groundLayer:
     serializedVersion: 2
-    m_Bits: 136
+    m_Bits: 200
 --- !u!114 &2840591705318359501
 MonoBehaviour:
   m_ObjectHideFlags: 0

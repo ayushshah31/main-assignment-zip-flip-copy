@@ -33,6 +33,8 @@ public class DoorController : MonoBehaviour
     private bool playerInside = false;
     private bool promptShowing = false;
 
+    public MessagePopUp messagePopUp;
+
     void Start()
     {
         Collider2D col = GetComponent<Collider2D>();
@@ -59,7 +61,16 @@ public class DoorController : MonoBehaviour
         playerInside = true;
 
         if (promptShowing) return;
+        
         if (keyInventory == null) return;
+
+        if (keyInventory.currentKeys < keyCost)
+        {
+            messagePopUp.messageTxt = "Need More Keys";
+            messagePopUp.messageColor = Color.white;
+            messagePopUp.messageDuration = 3f;
+            messagePopUp.MsgPopUp();
+        }
 
         if (!keyInventory.CanSpend(keyCost))
         {

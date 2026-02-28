@@ -8,7 +8,6 @@ public class WebCutterController : MonoBehaviour
 
     [Header("Web Cutting")]
     public string webTag = "Web";
-    public WebShooter webShooter;
 
     Rigidbody2D rb;
     float startX;
@@ -20,9 +19,6 @@ public class WebCutterController : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
-
-        if (webShooter == null)
-            webShooter = FindFirstObjectByType<WebShooter>();
     }
 
     void Start()
@@ -48,14 +44,9 @@ public class WebCutterController : MonoBehaviour
 
     void TryCut(Collider2D col)
     {
-        if (col == null) return;
-        if (!col.CompareTag(webTag)) return;
+        if (col == null || !col.CompareTag(webTag)) return;
 
-        BoxCollider2D box = col as BoxCollider2D;
-        if (box == null) box = col.GetComponent<BoxCollider2D>();
-        if (box == null) return;
-
-       webShooter.DestroyWebByCollider(box);
+        col.GetComponent<WebHealth>()?.Damage();
     }
 
     void OnTriggerEnter2D(Collider2D other) => TryCut(other);
