@@ -12,6 +12,7 @@ public class AnalyticsManager : MonoBehaviour
     // --- Level 1 Metrics ---
     public static int deaths = 0;
     public static int deathsByMonster = 0;
+    public static int deathsByLava = 0;
     public static int keysCollected = 0;
     public static bool bonusRoomEntered = false;
     public static bool exitReached = false;
@@ -45,6 +46,7 @@ public class AnalyticsManager : MonoBehaviour
             _sessionID.ToString(),
             deaths.ToString(),
             deathsByMonster.ToString(),
+            deathsByLava.ToString(),
             keysCollected.ToString(),
             bonusRoomEntered.ToString(),
             exitReached.ToString(),
@@ -53,7 +55,7 @@ public class AnalyticsManager : MonoBehaviour
         ));
     }
 
-    private IEnumerator Post(string sessionID, string death, string monsterDeath,
+    private IEnumerator Post(string sessionID, string death, string monsterDeath, string lavaDeath,
         string keys, string bonusRoom, string exit, string webs, string timePlayed)
     {
         WWWForm form = new WWWForm();
@@ -61,6 +63,7 @@ public class AnalyticsManager : MonoBehaviour
         form.AddField("entry.894721161", sessionID);
         form.AddField("entry.408983757", death);
         form.AddField("entry.435936738", monsterDeath);
+        form.AddField("entry.793170609", lavaDeath);
         form.AddField("entry.834855420", keys);
         form.AddField("entry.609389156", bonusRoom);
         form.AddField("entry.1655095286", exit);
@@ -82,6 +85,7 @@ public class AnalyticsManager : MonoBehaviour
     {
         deaths = 0;
         deathsByMonster = 0;
+        deathsByLava = 0;
         keysCollected = 0;
         bonusRoomEntered = false;
         exitReached = false;

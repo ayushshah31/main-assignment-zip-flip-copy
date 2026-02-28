@@ -14,7 +14,11 @@ public class LavaHazard : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             PlayerHealth ph = collision.GetComponent<PlayerHealth>();
-            if (ph != null) ph.TakeDamage(1); // lose 1 life, respawn at start
+            if (ph != null)
+            {
+                AnalyticsManager.deathsByLava++;
+                ph.TakeDamage(1); // lose 1 life, respawn at start
+            }
         }
 
         if (killsMonsters && collision.CompareTag("Enemy"))
