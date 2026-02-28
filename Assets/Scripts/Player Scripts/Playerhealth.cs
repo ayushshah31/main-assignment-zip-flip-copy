@@ -33,6 +33,7 @@ public class PlayerHealth : MonoBehaviour
         if (isInvincible) return;
 
         currentHealth -= damage;
+        AnalyticsManager.deaths++;
         Debug.Log("Player Health: " + currentHealth + "/" + maxHealth);
 
         if (currentHealth <= 0)
@@ -73,6 +74,8 @@ public class PlayerHealth : MonoBehaviour
 
     void GameOver()
     {
+        AnalyticsManager.Instance.Send();
+        AnalyticsManager.ResetMetrics();
         Debug.Log("Player died! Game Over.");
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
         Time.timeScale = 0f;

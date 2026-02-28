@@ -131,7 +131,11 @@ public class MonsterController : MonoBehaviour
         if (other.CompareTag(playerTag))
         {
             PlayerHealth ph = other.GetComponent<PlayerHealth>();
-            if (ph != null) ph.TakeDamage(1);
+            if (ph != null) 
+            {
+                AnalyticsManager.deathsByMonster++;
+                ph.TakeDamage(1);
+            }
         }
 
         if (other.CompareTag(spikeTag) || other.CompareTag(lavaTag))

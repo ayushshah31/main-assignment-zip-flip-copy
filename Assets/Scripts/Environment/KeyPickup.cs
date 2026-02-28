@@ -9,6 +9,7 @@ public class KeyPickup : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         if (keyInventory == null) return;
         keyInventory.AddKey(1);
+        AnalyticsManager.keysCollected++;
         Debug.Log("Key collected! Total: " + keyInventory.currentKeys);
         Destroy(gameObject);
     }

@@ -142,10 +142,14 @@ public class DoorController : MonoBehaviour
 
         if (doorType == DoorType.Bonus)
         {
+            AnalyticsManager.bonusRoomEntered = true;
             StartCoroutine(ShowBonusMessage());
         }
         else if (doorType == DoorType.NextLevel)
         {
+            AnalyticsManager.exitReached = true;
+            AnalyticsManager.Instance.Send();
+            AnalyticsManager.ResetMetrics(); 
             Time.timeScale = 1f;
             SceneManager.LoadScene(nextSceneName);
         }

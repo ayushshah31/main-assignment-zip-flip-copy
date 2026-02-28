@@ -67,7 +67,10 @@ public class WebCutterControllerWithHealth : MonoBehaviour
 
         // Web is dead — destroy it
         if (webShooter != null)
+        {
+            AnalyticsManager.websBroken++;
             webShooter.DestroyWebByCollider(box);
+        }
         else
             Destroy(box.gameObject);
     }
