@@ -2,8 +2,15 @@ using UnityEngine;
 
 public class KeyInventory : MonoBehaviour
 {
+    public static KeyInventory Instance { get; private set; }
+
     public int totalKeysInLevel = 5;
     public int currentKeys = 0;
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     public void AddKey(int amount = 1)
     {

@@ -24,7 +24,10 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         rb = GetComponent<Rigidbody2D>();
-        startPosition = respawnPoint != null ? respawnPoint.position : transform.position;
+        if (SceneManager.GetActiveScene().name == "Level 2")
+            startPosition = transform.position;
+        else
+            startPosition = respawnPoint != null ? respawnPoint.position : transform.position;
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
     }
 
