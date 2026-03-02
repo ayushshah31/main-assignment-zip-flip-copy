@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 7926854667231087163}
   - component: {fileID: 2133847571308800004}
   - component: {fileID: 2023079992895887395}
-  - component: {fileID: 1314148116885663796}
   m_Layer: 0
   m_Name: Lava Hazard
   m_TagString: Spike
@@ -85,7 +84,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.7584905, g: 0.17602699, b: 0.17602699, a: 1}
+  m_Color: {r: 0.8883019, g: 0.37580037, b: 0.04389993, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -153,20 +152,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LavaHazard
   killsMonsters: 1
---- !u!114 &1314148116885663796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5425358698333515519}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f21782055cf9c14ab04ecabaa61db95, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxLives: 3
-  currentLives: 0
-  livesText: {fileID: 0}
-  gameOverPanel: {fileID: 0}
-  respawnPoint: {fileID: 0}
