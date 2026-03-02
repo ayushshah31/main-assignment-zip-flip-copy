@@ -8422,10 +8422,6 @@ PrefabInstance:
       propertyPath: keyInventory
       value: 
       objectReference: {fileID: 1650230614}
-    - target: {fileID: 8198758628659254611, guid: 01fc3b8f2fcf8554e9cac97fc0e434f5, type: 3}
-      propertyPath: doorController
-      value: 
-      objectReference: {fileID: 1856451857}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -11,6 +11,8 @@ public class WebStrengthPowerup : MonoBehaviour
     private static Coroutine activeTimer;
     private static MonoBehaviour runner;
 
+    public MessagePopUp messagePopUp;
+
     void Start()
     {
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
@@ -26,6 +28,10 @@ public class WebStrengthPowerup : MonoBehaviour
             runner.StopCoroutine(activeTimer);
         WebHealth.webHitsRequired = hitsRequired;
         Debug.Log("Powerup collected! Webs now take " + hitsRequired + " hits");
+        messagePopUp.messageTxt = "Armour Web Power Up for 30s";
+        messagePopUp.messageColor = Color.white;
+        messagePopUp.messageDuration = 3f;
+        messagePopUp.MsgPopUp();
         runner = other.GetComponent<MonoBehaviour>();
         if (runner != null)
             activeTimer = runner.StartCoroutine(ExpireAfter(powerupDuration));

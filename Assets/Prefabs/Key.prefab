@@ -27,9 +27,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5490498970705619244}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.700638, y: 0.71110827, z: -0.042162042, w: -0.040667877}
+  m_LocalRotation: {x: -0.7006358, y: 0.7111105, z: -0.042163413, w: -0.040664688}
   m_LocalPosition: {x: 2.8296, y: -2.3509, z: 0.3135}
-  m_LocalScale: {x: 0.5926, y: 0.6104, z: 1}
+  m_LocalScale: {x: 0.5926001, y: 0.6104, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3625043607559282579, guid: 19fb86013d8c24d6cb8410c0aadf30fa, type: 3}
-  m_Color: {r: 0.90188676, g: 0.4407333, b: 0.8492676, a: 1}
+  m_Color: {r: 1, g: 0.92759216, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -141,3 +141,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b023f14cc6fec94d93b352ba6dcf4e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyPickup
+  keyInventory: {fileID: 0}
