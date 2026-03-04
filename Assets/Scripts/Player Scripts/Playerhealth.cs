@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health Settings")]
-    public int maxHealth = 3;
+    public int maxHealth = 5;
     public int currentHealth;
 
     [Header("UI - drag from Hierarchy")]
@@ -15,6 +15,8 @@ public class PlayerHealth : MonoBehaviour
     [Header("Respawn")]
     public Transform respawnPoint;
 
+    private static int persistedHealth = -1;
+
     private bool isInvincible = false;
     private float invincibleDuration = 1.5f;
     private Vector3 startPosition;
@@ -22,7 +24,8 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
-        currentHealth = maxHealth;
+        currentHealth = (persistedHealth > 0) ? persistedHealth : maxHealth;
+        persistedHealth = -1;
         rb = GetComponent<Rigidbody2D>();
         if (SceneManager.GetActiveScene().name == "Level 2")
             startPosition = transform.position;
@@ -34,6 +37,7 @@ public class PlayerHealth : MonoBehaviour
     public void TakeDamage(int damage)
     {
         if (isInvincible) return;
+        isInvincible = true;
 
         currentHealth -= damage;
         AnalyticsManager.deaths++;
@@ -73,6 +77,11 @@ public class PlayerHealth : MonoBehaviour
         if (rb != null) rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
         isInvincible = false;
+    }
+
+    public static void PersistHealth(int health)
+    {
+        persistedHealth = health;
     }
 
     void GameOver()

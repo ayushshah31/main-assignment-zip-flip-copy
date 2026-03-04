@@ -160,7 +160,9 @@ public class DoorController : MonoBehaviour
         {
             AnalyticsManager.exitReached = true;
             AnalyticsManager.Instance.Send();
-            AnalyticsManager.ResetMetrics(); 
+            AnalyticsManager.ResetMetrics();
+            var player = FindAnyObjectByType<PlayerHealth>();
+            if (player != null) PlayerHealth.PersistHealth(player.currentHealth);
             Time.timeScale = 1f;
             SceneManager.LoadScene(nextSceneName);
         }
