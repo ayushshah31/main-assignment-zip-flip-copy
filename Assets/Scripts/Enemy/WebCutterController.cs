@@ -30,6 +30,8 @@ public class WebCutterController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (TimeFreezeManager.isFrozen) return;
+
         Vector2 p = rb.position;
         p.x += dir * speed * Time.fixedDeltaTime;
 

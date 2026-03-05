@@ -41,6 +41,12 @@ public class MonsterController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (TimeFreezeManager.isFrozen)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        } 
+
         Vector2 down = GravityManager.Instance.Down.normalized;
         Vector2 right = new Vector2(-down.y, down.x);
 

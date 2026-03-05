@@ -43,5 +43,9 @@ public class WebStrengthPowerup : MonoBehaviour
         yield return new WaitForSeconds(duration);
         WebHealth.webHitsRequired = 1;
         Debug.Log("Powerup expired");
+        messagePopUp.messageTxt = "Armour Web Power Up expired";
+        messagePopUp.messageColor = Color.white;
+        messagePopUp.messageDuration = 3f;
+        messagePopUp.MsgPopUp();
     }
 }

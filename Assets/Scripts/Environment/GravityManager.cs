@@ -84,6 +84,8 @@ public class GravityManager : MonoBehaviour
 
     void Update()
     {
+        if (TimeFreezeManager.isFrozen) return;
+
         RemainingTime -= Time.deltaTime;
         int timeLeft = Mathf.FloorToInt(RemainingTime);
 
