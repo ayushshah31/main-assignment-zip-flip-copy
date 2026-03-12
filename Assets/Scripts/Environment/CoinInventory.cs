@@ -4,9 +4,12 @@ public class CoinInventory : MonoBehaviour
 {
     public int currentCoins = 0;
 
+    private static int persistedCoins = -1;
+
     void Awake()
     {
-        currentCoins = 0;
+        currentCoins = (persistedCoins > 0) ? persistedCoins : currentCoins;
+        persistedCoins = -1;
     }
 
     public void AddCoins(int amount)
@@ -26,5 +29,10 @@ public class CoinInventory : MonoBehaviour
         if (currentCoins < amount) return false;
         currentCoins -= amount;
         return true;
+    }
+
+    public static void PersistCoins(int coins)
+    {
+        persistedCoins = coins;
     }
 }

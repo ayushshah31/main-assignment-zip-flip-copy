@@ -15,7 +15,7 @@ public class DoorController : MonoBehaviour
     [Header("Door Settings")]
     public DoorType doorType = DoorType.NextLevel;
     public int keyCost = 3;
-    public string nextSceneName = "Level2";
+    public string nextSceneName = "Level 2";
 
     [Header("Key Inventory")]
     public KeyInventory keyInventory;
@@ -154,15 +154,35 @@ public class DoorController : MonoBehaviour
         if (doorType == DoorType.Bonus)
         {
             AnalyticsManager.bonusRoomEntered = true;
-            StartCoroutine(ShowBonusMessage());
+
+            PlayerHealth player = FindAnyObjectByType<PlayerHealth>();
+            if (player != null) PlayerHealth.PersistHealth(player.currentHealth);
+
+            CoinInventory coinInventory = FindAnyObjectByType<CoinInventory>();
+            if (coinInventory !=null) CoinInventory.PersistCoins(coinInventory.currentCoins);
+
+            KeyInventory keyInventory = FindAnyObjectByType<KeyInventory>();
+            if (keyInventory != null) KeyInventory.PersistKeys(keyInventory.currentKeys);
+
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(nextSceneName);
+            
         }
         else if (doorType == DoorType.NextLevel)
         {
             AnalyticsManager.exitReached = true;
             AnalyticsManager.Instance.Send();
             AnalyticsManager.ResetMetrics();
-            var player = FindAnyObjectByType<PlayerHealth>();
+
+            PlayerHealth player = FindAnyObjectByType<PlayerHealth>();
             if (player != null) PlayerHealth.PersistHealth(player.currentHealth);
+
+            CoinInventory coinInventory = FindAnyObjectByType<CoinInventory>();
+            if (coinInventory !=null) CoinInventory.PersistCoins(coinInventory.currentCoins);
+
+            KeyInventory keyInventory = FindAnyObjectByType<KeyInventory>();
+            if (keyInventory != null) KeyInventory.PersistKeys(keyInventory.currentKeys);
+
             Time.timeScale = 1f;
             SceneManager.LoadScene(nextSceneName);
         }

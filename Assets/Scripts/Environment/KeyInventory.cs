@@ -7,9 +7,13 @@ public class KeyInventory : MonoBehaviour
     public int totalKeysInLevel = 5;
     public int currentKeys = 0;
 
+    private static int persistedKeys = -1;
+
     void Awake()
     {
         Instance = this;
+        currentKeys = (persistedKeys > 0) ? persistedKeys : currentKeys;
+        persistedKeys = -1;
     }
 
     public void AddKey(int amount = 1)
@@ -31,5 +35,10 @@ public class KeyInventory : MonoBehaviour
         if (currentKeys < amount) return false;
         currentKeys -= amount;
         return true;
+    }
+
+    public static void PersistKeys(int keys)
+    {
+        persistedKeys = keys;
     }
 }
