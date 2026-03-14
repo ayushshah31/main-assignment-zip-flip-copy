@@ -12,6 +12,8 @@ public class CameraGravity : MonoBehaviour
     public float followSmoothTime = 0.15f;
     public Vector3 offset = new Vector3(0, 0, -10);
 
+    [HideInInspector] public bool introActive = false;
+
     private float _targetAngle = 0f;
     private Vector3 _velocity;
 
@@ -30,8 +32,15 @@ public class CameraGravity : MonoBehaviour
         _targetAngle = newAngle;
     }
 
+    public void ResetFollow()
+    {
+        _velocity = Vector3.zero;
+    }
+
     void LateUpdate()
     {
+        if (introActive) return;
+
         float currentZ = transform.eulerAngles.z;
         float newZ = Mathf.LerpAngle(currentZ, _targetAngle, Time.deltaTime * rotationSpeed);
         transform.rotation = Quaternion.Euler(0, 0, newZ);
