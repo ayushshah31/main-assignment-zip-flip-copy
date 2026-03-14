@@ -17,6 +17,8 @@ public class PlayerHealth : MonoBehaviour
 
     private static int persistedHealth = -1;
 
+    [HideInInspector] public int lastCheckpointIndex = -1;
+
     private bool isInvincible = false;
     private float invincibleDuration = 1.5f;
     private Vector3 startPosition;
@@ -82,6 +84,12 @@ public class PlayerHealth : MonoBehaviour
     public static void PersistHealth(int health)
     {
         persistedHealth = health;
+    }
+
+    public void SetCheckpoint(Vector3 position, int index)
+    {
+        startPosition = position;
+        lastCheckpointIndex = index;
     }
 
     void GameOver()
