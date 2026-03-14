@@ -19,17 +19,16 @@ public class Checkpoint : MonoBehaviour
     {
         sr = GetComponentInChildren<SpriteRenderer>();
         if (sr != null) sr.color = inactiveColor;
-        else Debug.LogWarning("Checkpoint: No SpriteRenderer found on " + gameObject.name);
 
         Collider2D col = GetComponent<Collider2D>();
         if (col != null) col.isTrigger = true;
-        else Debug.LogWarning("Checkpoint: No Collider2D found on " + gameObject.name);
+
+        if (messagePopUp == null)
+            messagePopUp = FindAnyObjectByType<MessagePopUp>();
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Checkpoint trigger hit by: " + other.gameObject.name + " tag: " + other.tag + " root tag: " + other.transform.root.tag);
-
         if (isActivated) return;
 
         Transform root = other.transform.root;
@@ -48,11 +47,9 @@ public class Checkpoint : MonoBehaviour
         if (messagePopUp != null)
         {
             messagePopUp.messageTxt = "Checkpoint Reached!";
-            messagePopUp.messageColor = Color.green;
+            messagePopUp.messageColor = Color.white;
             messagePopUp.messageDuration = 2f;
             messagePopUp.MsgPopUp();
         }
-
-        Debug.Log("Checkpoint " + checkpointIndex + " activated at " + transform.position);
     }
 }
