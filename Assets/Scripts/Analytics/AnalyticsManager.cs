@@ -9,7 +9,6 @@ public class AnalyticsManager : MonoBehaviour
 
     private long _sessionID;
 
-    // --- Level 1 Metrics ---
     public static int deaths = 0;
     public static int deathsByMonster = 0;
     public static int deathsByLava = 0;
@@ -59,7 +58,6 @@ public class AnalyticsManager : MonoBehaviour
         string keys, string bonusRoom, string exit, string webs, string timePlayed)
     {
         WWWForm form = new WWWForm();
-        // Replace the empty strings with your entry IDs in Part 3
         form.AddField("entry.894721161", sessionID);
         form.AddField("entry.408983757", death);
         form.AddField("entry.435936738", monsterDeath);

@@ -29,10 +29,14 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = (persistedHealth > 0) ? persistedHealth : maxHealth;
         persistedHealth = -1;
         rb = GetComponent<Rigidbody2D>();
+        
         if (SceneManager.GetActiveScene().name == "Level 2")
             startPosition = transform.position;
+        else if (SceneManager.GetActiveScene().name == "Tutorial")
+            startPosition = respawnPoint != null ? respawnPoint.position : transform.position;
         else
             startPosition = respawnPoint != null ? respawnPoint.position : transform.position;
+            
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
     }
 
@@ -45,6 +49,12 @@ public class PlayerHealth : MonoBehaviour
         AnalyticsManager.deaths++;
         Debug.Log("Player Health: " + currentHealth + "/" + maxHealth);
 
+        if (SceneManager.GetActiveScene().name == "Tutorial")
+        {
+            StartCoroutine(RespawnSequence());
+            return;
+        }
+
         if (currentHealth <= 0)
             GameOver();
         else
@@ -55,16 +65,12 @@ public class PlayerHealth : MonoBehaviour
     {
         isInvincible = true;
 
-        // Teleport to start
         transform.position = startPosition;
 
-        // Stop all velocity
         if (rb != null) rb.linearVelocity = Vector2.zero;
 
-        // FREEZE player during blink so they can't move into lava
         if (rb != null) rb.constraints = RigidbodyConstraints2D.FreezeAll;
 
-        // Flash sprite
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
         float elapsed = 0f;
         while (elapsed < invincibleDuration)
@@ -75,7 +81,6 @@ public class PlayerHealth : MonoBehaviour
         }
         if (sr != null) sr.enabled = true;
 
-        // UNFREEZE - restore normal movement
         if (rb != null) rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
         isInvincible = false;

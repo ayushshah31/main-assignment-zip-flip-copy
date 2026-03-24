@@ -9,7 +9,8 @@ public class DoorController : MonoBehaviour
     public enum DoorType
     {
         Bonus,
-        NextLevel
+        NextLevel,
+        Tutorial 
     }
 
     [Header("Door Settings")]
@@ -59,6 +60,12 @@ public class DoorController : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         playerInside = true;
+
+        if (doorType == DoorType.Tutorial)
+        {
+            LoadNextScene();
+            return;
+        }
 
         if (promptShowing) return;
         
@@ -150,7 +157,16 @@ public class DoorController : MonoBehaviour
         }
 
         HideConfirm();
+        LoadNextScene();
+    }
 
+    void OnNoClicked()
+    {
+        HideConfirm();
+    }
+
+    void LoadNextScene()
+    {
         if (doorType == DoorType.Bonus)
         {
             AnalyticsManager.bonusRoomEntered = true;
@@ -159,14 +175,13 @@ public class DoorController : MonoBehaviour
             if (player != null) PlayerHealth.PersistHealth(player.currentHealth);
 
             CoinInventory coinInventory = FindAnyObjectByType<CoinInventory>();
-            if (coinInventory !=null) CoinInventory.PersistCoins(coinInventory.currentCoins);
+            if (coinInventory != null) CoinInventory.PersistCoins(coinInventory.currentCoins);
 
             KeyInventory keyInventory = FindAnyObjectByType<KeyInventory>();
             if (keyInventory != null) KeyInventory.PersistKeys(keyInventory.currentKeys);
 
             Time.timeScale = 1f;
             SceneManager.LoadScene(nextSceneName);
-            
         }
         else if (doorType == DoorType.NextLevel)
         {
@@ -178,7 +193,7 @@ public class DoorController : MonoBehaviour
             if (player != null) PlayerHealth.PersistHealth(player.currentHealth);
 
             CoinInventory coinInventory = FindAnyObjectByType<CoinInventory>();
-            if (coinInventory !=null) CoinInventory.PersistCoins(coinInventory.currentCoins);
+            if (coinInventory != null) CoinInventory.PersistCoins(coinInventory.currentCoins);
 
             KeyInventory keyInventory = FindAnyObjectByType<KeyInventory>();
             if (keyInventory != null) KeyInventory.PersistKeys(keyInventory.currentKeys);
@@ -186,11 +201,12 @@ public class DoorController : MonoBehaviour
             Time.timeScale = 1f;
             SceneManager.LoadScene(nextSceneName);
         }
-    }
-
-    void OnNoClicked()
-    {
-        HideConfirm();
+        else if (doorType == DoorType.Tutorial)
+        {
+            AnalyticsManager.ResetMetrics();
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(nextSceneName);
+        }
     }
 
     IEnumerator ShowBonusMessage()
