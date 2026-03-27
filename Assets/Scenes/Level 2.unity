@@ -6052,6 +6052,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
+      propertyPath: validCursor
+      value: 
+      objectReference: {fileID: 2800000, guid: b04bc22321dfe734396bf93e9355e437, type: 3}
+    - target: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
+      propertyPath: invalidCursor
+      value: 
+      objectReference: {fileID: 2800000, guid: cf37c42d6c7909a43a7c33ccce13c9af, type: 3}
+    - target: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: webLayer.m_Bits
       value: 1032
       objectReference: {fileID: 0}
