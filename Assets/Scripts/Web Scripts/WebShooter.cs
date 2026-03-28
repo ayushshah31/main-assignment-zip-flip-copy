@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using System.Collections;
+
 
 public class WebShooter : MonoBehaviour
 {
@@ -59,10 +61,37 @@ public class WebShooter : MonoBehaviour
         public Vector2 endPoint;
         public float spawnTime;
         public float lifetime;
+        public Coroutine flashCoroutine;
         public bool IsExpired => Time.time > spawnTime + lifetime;
+        public bool aboutToExpire => spawnTime + lifetime - Time.time <= 2f && !IsExpired;
     }
 
     private readonly List<WebLine> activeWebs = new List<WebLine>();
+
+    IEnumerator FlashRed(LineRenderer lr)
+    {
+        if (lr == null || lr.gameObject == null) yield break;
+        
+        Color original = lr.startColor;
+        Color endColor = lr.endColor;
+        
+        // Loop continuously until the coroutine is stopped
+        while (true)
+        {
+            // Flash red
+            lr.startColor = Color.red;
+            lr.endColor = Color.red;
+            yield return new WaitForSeconds(0.15f);
+            
+            // Check if object still exists before restoring
+            if (lr == null || lr.gameObject == null) yield break;
+            
+            // Back to original
+            lr.startColor = original;
+            lr.endColor = endColor;
+            yield return new WaitForSeconds(0.15f);
+        }
+    }
 
     void Awake()
     {
@@ -98,12 +127,27 @@ public class WebShooter : MonoBehaviour
         // Expire webs
         for (int i = activeWebs.Count - 1; i >= 0; i--)
         {
+
             if (activeWebs[i].IsExpired)
             {
+                if (activeWebs[i].flashCoroutine != null)
+                {
+                    StopCoroutine(activeWebs[i].flashCoroutine);
+                    activeWebs[i].flashCoroutine = null;
+                }
+
                 DestroyWeb(activeWebs[i]);
                 activeWebs.RemoveAt(i);
                 CleanupDisconnectedWebs();
+                continue;
             }
+
+            if (activeWebs[i].aboutToExpire && activeWebs[i].flashCoroutine == null)
+            {
+                activeWebs[i].flashCoroutine = StartCoroutine(FlashRed(activeWebs[i].lineRenderer));
+            }
+
+
         }
 
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())

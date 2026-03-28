@@ -4519,37 +4519,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5158198361863595797, guid: 29840711ed6f8854db7b63d4e2c75ef9, type: 3}
   m_PrefabInstance: {fileID: 1340025795}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1368810461
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1368810462}
-  m_Layer: 0
-  m_Name: Coins
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1368810462
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1368810461}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.59, y: -9.64, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1391819263
 GameObject:
   m_ObjectHideFlags: 0
@@ -10798,22 +10767,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2521667409681341100, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-      propertyPath: m_Color.b
-      value: 0.012227941
-      objectReference: {fileID: 0}
-    - target: {fileID: 2521667409681341100, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-      propertyPath: m_Color.g
-      value: 0.7735849
-      objectReference: {fileID: 0}
-    - target: {fileID: 2521667409681341100, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-      propertyPath: m_Color.r
-      value: 0.0043787193
-      objectReference: {fileID: 0}
-    - target: {fileID: 5683639726607243010, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-      propertyPath: maxHealth
-      value: 5
-      objectReference: {fileID: 0}
     - target: {fileID: 5683639726607243010, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: respawnPoint
       value: 
@@ -10878,14 +10831,6 @@ PrefabInstance:
       propertyPath: invalidCursor
       value: 
       objectReference: {fileID: 2800000, guid: cf37c42d6c7909a43a7c33ccce13c9af, type: 3}
-    - target: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-      propertyPath: webLayer.m_Bits
-      value: 1032
-      objectReference: {fileID: 0}
-    - target: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 200
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12537,7 +12482,6 @@ SceneRoots:
   - {fileID: 614145857}
   - {fileID: 7385074564073394709}
   - {fileID: 1432432537298647442}
-  - {fileID: 1368810462}
   - {fileID: 1926809168}
   - {fileID: 1417878968}
   - {fileID: 881167347}

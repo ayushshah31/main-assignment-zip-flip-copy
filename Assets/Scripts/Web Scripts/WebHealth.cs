@@ -43,7 +43,7 @@ public class WebHealth : MonoBehaviour
         
     }
 
-    IEnumerator FlashRed()
+     IEnumerator FlashRed()
     {
         LineRenderer lr = GetComponent<LineRenderer>();
         if (lr == null) yield break;
