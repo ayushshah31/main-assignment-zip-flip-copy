@@ -430,6 +430,9 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 200
+  validCursor: {fileID: 2800000, guid: b04bc22321dfe734396bf93e9355e437, type: 3}
+  invalidCursor: {fileID: 2800000, guid: cf37c42d6c7909a43a7c33ccce13c9af, type: 3}
+  cursorHotspot: {x: 16, y: 16}
 --- !u!114 &2840591705318359501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -470,6 +473,7 @@ MonoBehaviour:
   currentHealth: 0
   gameOverPanel: {fileID: 0}
   respawnPoint: {fileID: 0}
+  lastCheckpointIndex: -1
 --- !u!1 &6492906521687646451
 GameObject:
   m_ObjectHideFlags: 0
