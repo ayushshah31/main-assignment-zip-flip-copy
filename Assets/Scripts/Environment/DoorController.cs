@@ -180,6 +180,9 @@ public class DoorController : MonoBehaviour
             KeyInventory keyInventory = FindAnyObjectByType<KeyInventory>();
             if (keyInventory != null) KeyInventory.PersistKeys(keyInventory.currentKeys);
 
+            SpawnManager spawnManager = FindAnyObjectByType<SpawnManager>();
+            if (spawnManager != null) SpawnManager.setBonusEntered();
+
             Time.timeScale = 1f;
             SceneManager.LoadScene(nextSceneName);
         }
