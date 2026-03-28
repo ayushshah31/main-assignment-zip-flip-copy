@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class WebShooter : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class WebShooter : MonoBehaviour
     [Header("Web Settings")]
     public LineRenderer webLinePrefab;
     public LayerMask webLayer;
-    public float maxDistance = 10f;
+    public float maxDistance = 12f;
     public float webLifetime = 10f;
     public int maxActiveWebs = 10;
     public float minDistance = 0.2f;
@@ -21,6 +22,13 @@ public class WebShooter : MonoBehaviour
     [Header("Ground Detection (shoot start point when on ground)")]
     public float groundCheckDistance = 1f;
     public LayerMask groundLayer;
+
+    [Header("Cursor Settings")]
+    public Texture2D validCursor;   // Green circle (in range)
+    public Texture2D invalidCursor; // Red X (out of range)
+    public Vector2 cursorHotspot = new Vector2(16, 16);
+
+    private Camera mainCamera;
 
     private BoxCollider2D currentWeb;
     public BoxCollider2D currentWebGetter => currentWeb;
@@ -63,6 +71,8 @@ public class WebShooter : MonoBehaviour
 
         if (pm == null) pm = GetComponentInParent<PlayerMovement>();
         if (rb == null) rb = GetComponentInParent<Rigidbody2D>();
+
+        mainCamera = Camera.main; 
     }
 
     void Update()
@@ -95,7 +105,113 @@ public class WebShooter : MonoBehaviour
                 CleanupDisconnectedWebs();
             }
         }
+
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            // Revert to default cursor when over UI
+            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+            return;
+        }
+        UpdateCursor();
     }
+
+    void UpdateCursor()
+{
+    if (mainCamera == null) return;
+    
+    float shootYOffset = 0.05f;
+    Vector2 upDir = GravityManager.Instance.Up;
+    
+    Vector2 startPoint =
+        (currentWeb != null)
+            ? rb.position + upDir * shootYOffset
+            : GetGroundPosition() + upDir * shootYOffset;
+
+    Vector2 mousePos = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+    Vector2 toMouse = mousePos - startPoint;
+
+    float distToMouse = toMouse.magnitude;
+    
+    // Same check as ShootWeb: skip if mouse is too close
+    if (distToMouse < 0.01f)
+    {
+        Cursor.SetCursor(invalidCursor, cursorHotspot, CursorMode.Auto);
+        Cursor.visible = true;
+        return;
+    }
+
+    Vector2 direction = toMouse / distToMouse;
+    float distance = Mathf.Min(distToMouse, maxDistance);
+
+    // Cast against all solid layers (web-anchorable + ground)
+    LayerMask allSolid = webLayer | groundLayer;
+    RaycastHit2D[] hits = Physics2D.RaycastAll(startPoint, direction, distance, allSolid);
+
+    RaycastHit2D validHit = default;
+    bool found = false;
+
+    foreach (var hit in hits)
+    {
+        // Skip current web
+        if (currentWeb != null && hit.collider == currentWeb)
+            continue;
+
+        // Skip other webs
+        if (hit.collider != null && hit.collider.CompareTag("Web"))
+            continue;
+
+        // Skip if too close
+        if (hit.distance < minDistance)
+            continue;
+
+        // Non-anchorable surface: blocks ray, no valid shot
+        if (((1 << hit.collider.gameObject.layer) & webLayer) == 0)
+        {
+            // Invalid cursor (can't shoot here)
+            found = false;
+            break;
+        }
+
+        validHit = hit;
+        found = true;
+        break;
+    }
+
+    // Set cursor based on whether we found a valid hit
+    if (found && validHit.collider != null)
+    {
+        // Apply the same startPoint adjustment as ShootWeb for consistency
+        if (currentWeb != null)
+        {
+            Vector2 center = currentWeb.transform.position;
+            float angleRad = currentWeb.transform.eulerAngles.z * Mathf.Deg2Rad;
+            Vector2 axis = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad)).normalized;
+
+            Vector2 toCenter = rb.position - center;
+            float t = Vector2.Dot(toCenter, axis);
+            Vector2 closest = center + axis * t;
+
+            startPoint = closest;
+        }
+        
+        // Valid range: green circle
+        if (validCursor != null)
+        {
+            Cursor.SetCursor(validCursor, cursorHotspot, CursorMode.Auto);
+            Cursor.visible = true;
+        }
+    }
+    else
+    {
+        // Invalid range: red X
+        if (invalidCursor != null)
+        {
+            Cursor.SetCursor(invalidCursor, cursorHotspot, CursorMode.Auto);
+            Cursor.visible = true;
+        }
+    }
+}
+
 
     // ===== Detach APIs =====
 
@@ -252,9 +368,15 @@ public class WebShooter : MonoBehaviour
     {
         if (!context.performed) return;
 
+        // BLOCK: Don't shoot if pointer is over UI
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return;
+
         bool onWeb = currentWebGetter != null;
         bool grounded = pm != null && pm.IsGrounded;
         if (!grounded && !onWeb) return;
+
+   
 
         ShootWeb();
     }
