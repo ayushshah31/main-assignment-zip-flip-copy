@@ -194,7 +194,6 @@ GameObject:
   - component: {fileID: 6571344393807651428}
   - component: {fileID: 406677132415600832}
   - component: {fileID: 3766901065117321121}
-  - component: {fileID: 3578490363124968187}
   m_Layer: 0
   m_Name: BonusDoor
   m_TagString: Untagged
@@ -347,15 +346,3 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &3578490363124968187
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5258652424825801641}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f00113428e9edc349bdf0b0125bca7b2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FinishPoint

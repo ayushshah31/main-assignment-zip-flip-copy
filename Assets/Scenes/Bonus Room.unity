@@ -7444,6 +7444,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 679024291}
     m_Modifications:
     - target: {fileID: 4787456564191033351, guid: a08522f85f5d6ae44897f8ee3b5180e4, type: 3}
+      propertyPath: flipInterval
+      value: 9999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4787456564191033351, guid: a08522f85f5d6ae44897f8ee3b5180e4, type: 3}
       propertyPath: messagePopUp
       value: 
       objectReference: {fileID: 304127176}
