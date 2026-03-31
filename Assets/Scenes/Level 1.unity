@@ -272,11 +272,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 258845451460550156, guid: 873fb823507ff2c4496e03a518e30be6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.41
+      value: 20.48
       objectReference: {fileID: 0}
     - target: {fileID: 258845451460550156, guid: 873fb823507ff2c4496e03a518e30be6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.85
+      value: -2.12
       objectReference: {fileID: 0}
     - target: {fileID: 258845451460550156, guid: 873fb823507ff2c4496e03a518e30be6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1610,6 +1610,30 @@ PrefabInstance:
       propertyPath: coinInventory
       value: 
       objectReference: {fileID: 1432432537298647443}
+    - target: {fileID: 750325866019255557, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 750325866019255557, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 750325866019255557, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 750325866019255557, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 750325866019255557, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 750325866019255557, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1049793831297167714, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
       propertyPath: coinInventory
       value: 
@@ -1694,6 +1718,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1507685006662526202, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507685006662526202, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507685006662526202, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507685006662526202, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507685006662526202, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507685006662526202, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1743757114638317194, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
       propertyPath: player
       value: 
@@ -1714,6 +1762,34 @@ PrefabInstance:
       propertyPath: onPurchased.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 881167346}
+    - target: {fileID: 5490198290107020965, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5490198290107020965, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5490198290107020965, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5490198290107020965, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5490198290107020965, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5490198290107020965, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7024342535657217851, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8879519717260339447, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
       propertyPath: m_text
       value: Extra Life
