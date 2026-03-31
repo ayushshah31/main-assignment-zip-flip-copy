@@ -16,7 +16,7 @@ public class LevelMenu : MonoBehaviour
             buttons[i].interactable = false;
         }
         
-        int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
+        int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 2);
 
         for (int i =0; i< unlockedLevel; i++)
         {
@@ -27,8 +27,7 @@ public class LevelMenu : MonoBehaviour
 
     public void OpenLevel(int levelID)
     {
-        string levelName = "Level " + levelID;
-        SceneManager.LoadScene(levelName);
+        SceneManager.LoadScene(levelID);
     }
 
     void ButtonsToArray()
