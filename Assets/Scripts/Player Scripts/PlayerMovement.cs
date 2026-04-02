@@ -168,7 +168,7 @@ public class PlayerMovement : MonoBehaviour
 
     void DoDetachJump(float ignoreSeconds)
     {
-        webShooter.DetachFromJump(ignoreSeconds, 0.18f);
+        webShooter.DetachFromJump(ignoreSeconds, 0.5f);
         _detachMoveLockUntil = Time.time + detachMoveLockSeconds;
         _lastWeb = null;
     }

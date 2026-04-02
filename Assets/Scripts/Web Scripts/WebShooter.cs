@@ -567,7 +567,7 @@ public class WebShooter : MonoBehaviour
     bool IsPointAnchored(Vector2 point, WebLine self)
     {
         float radius = 0.1f;
-        Collider2D[] hits = Physics2D.OverlapCircleAll(point, radius, webLayer);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(point, radius, groundLayer);
         foreach (var hit in hits)
         {
             if (hit.gameObject == self.webObject) continue;
