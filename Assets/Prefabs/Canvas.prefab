@@ -202,7 +202,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Cost: 1'
+  m_text: 'Price: 50'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -605,7 +605,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Cost: 1'
+  m_text: 'Price: 15'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1261,9 +1261,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89bd61f93f61067408e143b94696de36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopItem
-  shopMenu: {fileID: 1049793831297167714}
   itemName: Time Freeze
-  price: 1
+  price: 25
   nameText: {fileID: 5895959539350244979}
   priceText: {fileID: 6537124891259962606}
   buyButton: {fileID: 6453324388979230641}
@@ -1832,9 +1831,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89bd61f93f61067408e143b94696de36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopItem
-  shopMenu: {fileID: 1049793831297167714}
   itemName: Extra Life
-  price: 1
+  price: 50
   nameText: {fileID: 8879519717260339447}
   priceText: {fileID: 3585990633931871935}
   buyButton: {fileID: 7221123535192257223}
@@ -4673,7 +4671,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Cost: 1'
+  m_text: 'Price: 25'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5902,9 +5900,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89bd61f93f61067408e143b94696de36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopItem
-  shopMenu: {fileID: 1049793831297167714}
   itemName: Web Strength
-  price: 1
+  price: 15
   nameText: {fileID: 858435513468315115}
   priceText: {fileID: 6589005755830733169}
   buyButton: {fileID: 9154144632239715420}

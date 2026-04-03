@@ -5,8 +5,6 @@ using UnityEngine.Events;
 
 public class ShopItem : MonoBehaviour
 {
-    public ShopMenu shopMenu;
-
     public string itemName = "Powerup";
     public int price = 5;
 
@@ -19,7 +17,7 @@ public class ShopItem : MonoBehaviour
     void Start()
     {
         if (nameText != null) nameText.text = itemName;
-        if (priceText != null) priceText.text = "Cost: " + price;
+        if (priceText != null) priceText.text = "Price: " + price;
 
         if (buyButton != null)
         {
@@ -30,11 +28,6 @@ public class ShopItem : MonoBehaviour
 
     void Buy()
     {
-        if (shopMenu == null) return;
-
-        bool ok = shopMenu.TrySpendCoins(price);
-        if (!ok) return;
-
         onPurchased.Invoke();
     }
 }
