@@ -131,6 +131,12 @@ public class GravityManager : MonoBehaviour
         Physics2D.gravity = Down * gravityMagnitude;
     }
 
+    public void SetAngle(float angle)
+    {
+        CurrentAngle = angle;
+        ApplyGravity();
+    }
+
     void OnDestroy()
     {
         if (Instance == this) Instance = null;

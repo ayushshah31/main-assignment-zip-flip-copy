@@ -37,6 +37,11 @@ public class CameraGravity : MonoBehaviour
         _velocity = Vector3.zero;
     }
 
+    public void SetTargetAngle(float angle)
+    {
+        _targetAngle = angle;
+    }
+
     void LateUpdate()
     {
         if (introActive) return;

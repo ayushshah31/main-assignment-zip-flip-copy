@@ -171,20 +171,11 @@ public class DoorController : MonoBehaviour
         {
             AnalyticsManager.bonusRoomEntered = true;
 
-            PlayerHealth player = FindAnyObjectByType<PlayerHealth>();
-            if (player != null) PlayerHealth.PersistHealth(player.currentHealth);
-
-            CoinInventory coinInventory = FindAnyObjectByType<CoinInventory>();
-            if (coinInventory != null) CoinInventory.PersistCoins(coinInventory.currentCoins);
-
-            KeyInventory keyInventory = FindAnyObjectByType<KeyInventory>();
-            if (keyInventory != null) KeyInventory.PersistKeys(keyInventory.currentKeys);
-
-            SpawnManager spawnManager = FindAnyObjectByType<SpawnManager>();
-            if (spawnManager != null) SpawnManager.setBonusEntered();
-
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(nextSceneName);
+            BonusRoomManager bonusManager = FindAnyObjectByType<BonusRoomManager>();
+            if (bonusManager != null)
+            {
+                bonusManager.EnterBonusRoom();
+            }
         }
         else if (doorType == DoorType.NextLevel)
         {
