@@ -8854,6 +8854,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 409367226283248324, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
+      propertyPath: BonusStartPosition
+      value: 
+      objectReference: {fileID: 1369490781}
+    - target: {fileID: 2840591705318359501, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
+      propertyPath: jumpForce
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5683639726607243010, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: respawnPoint
       value: 
@@ -8907,36 +8915,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-      propertyPath: validCursor
-      value: 
-      objectReference: {fileID: 2800000, guid: b04bc22321dfe734396bf93e9355e437, type: 3}
-    - target: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: messagePopUp
       value: 
       objectReference: {fileID: 614145859}
-    - target: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-      propertyPath: invalidCursor
-      value: 
-      objectReference: {fileID: 2800000, guid: cf37c42d6c7909a43a7c33ccce13c9af, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6325656508910937771, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1787627721}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
---- !u!1 &1787627716 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6325656508910937771, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
-  m_PrefabInstance: {fileID: 1787627715}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1787627717 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5683639726607243010, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
   m_PrefabInstance: {fileID: 1787627715}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1787627716}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ddd9dec0131449b4e8dbf05101fef505, type: 3}
@@ -8952,25 +8944,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
   m_PrefabInstance: {fileID: 1787627715}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1787627716}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b2a2440a1f53ca468ea328607413b83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebShooter
---- !u!114 &1787627721
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1787627716}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a1369c1cc0b0f3545b7c3a6202725b5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
-  BonusStartPosition: {fileID: 1369490781}
 --- !u!1001 &1790778282
 PrefabInstance:
   m_ObjectHideFlags: 0

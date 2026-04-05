@@ -249,6 +249,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 406677132415600832, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
+      propertyPath: noButton
+      value: 
+      objectReference: {fileID: 614145861}
+    - target: {fileID: 406677132415600832, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
+      propertyPath: yesButton
+      value: 
+      objectReference: {fileID: 614145862}
+    - target: {fileID: 406677132415600832, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
+      propertyPath: confirmText
+      value: 
+      objectReference: {fileID: 614145863}
+    - target: {fileID: 406677132415600832, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
+      propertyPath: confirmPanel
+      value: 
+      objectReference: {fileID: 614145859}
+    - target: {fileID: 406677132415600832, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
+      propertyPath: keyInventory
+      value: 
+      objectReference: {fileID: 1091899823}
+    - target: {fileID: 406677132415600832, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
+      propertyPath: messagePanel
+      value: 
+      objectReference: {fileID: 614145860}
     - target: {fileID: 3236118063870328886, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13.65
@@ -7791,11 +7815,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7146413730707896887, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -23.21
+      value: -23.7
       objectReference: {fileID: 0}
     - target: {fileID: 7146413730707896887, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.09
+      value: -16.1
       objectReference: {fileID: 0}
     - target: {fileID: 7146413730707896887, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7843,7 +7867,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7549928233024459878, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: groundLayer.m_Bits
-      value: 200
+      value: 1224
       objectReference: {fileID: 0}
     - target: {fileID: 8814854231976377316, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: m_ActionEvents.Array.size

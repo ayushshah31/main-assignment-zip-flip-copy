@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7549928233024459878}
   - component: {fileID: 2840591705318359501}
   - component: {fileID: 5683639726607243010}
+  - component: {fileID: 409367226283248324}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -429,7 +430,7 @@ MonoBehaviour:
   groundCheckDistance: 1
   groundLayer:
     serializedVersion: 2
-    m_Bits: 200
+    m_Bits: 1224
   validCursor: {fileID: 2800000, guid: b04bc22321dfe734396bf93e9355e437, type: 3}
   invalidCursor: {fileID: 2800000, guid: cf37c42d6c7909a43a7c33ccce13c9af, type: 3}
   cursorHotspot: {x: 16, y: 16}
@@ -451,7 +452,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 136
   moveSpeed: 4
-  jumpForce: 5
+  jumpForce: 6
   webMoveSpeed: 3
   groundCheckRadius: 0.15
   groundCheckOffset: 0.8
@@ -474,6 +475,19 @@ MonoBehaviour:
   gameOverPanel: {fileID: 0}
   respawnPoint: {fileID: 0}
   lastCheckpointIndex: -1
+--- !u!114 &409367226283248324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6325656508910937771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1369c1cc0b0f3545b7c3a6202725b5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
+  BonusStartPosition: {fileID: 0}
 --- !u!1 &6492906521687646451
 GameObject:
   m_ObjectHideFlags: 0
