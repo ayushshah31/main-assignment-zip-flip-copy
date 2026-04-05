@@ -10165,6 +10165,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 406677132415600832, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
+      propertyPath: keyCost
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 406677132415600832, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
       propertyPath: noButton
       value: 
       objectReference: {fileID: 31621510}
@@ -10190,11 +10194,11 @@ PrefabInstance:
       objectReference: {fileID: 1073392158}
     - target: {fileID: 3236118063870328886, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.04
+      value: -16.49
       objectReference: {fileID: 0}
     - target: {fileID: 3236118063870328886, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.29
+      value: 8.31
       objectReference: {fileID: 0}
     - target: {fileID: 3236118063870328886, guid: 1543405dbf0ac6d4cbd3697770479b3b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -10419,6 +10423,10 @@ PrefabInstance:
     - target: {fileID: 3583588193452691054, guid: 04ff31b4293765547b9d5cc1ee7b92bc, type: 3}
       propertyPath: m_Name
       value: Main Camera
+      objectReference: {fileID: 0}
+    - target: {fileID: 3743982057913735350, guid: 04ff31b4293765547b9d5cc1ee7b92bc, type: 3}
+      propertyPath: orthographic size
+      value: 9.5
       objectReference: {fileID: 0}
     - target: {fileID: 4311101969207391805, guid: 04ff31b4293765547b9d5cc1ee7b92bc, type: 3}
       propertyPath: m_LocalPosition.x
