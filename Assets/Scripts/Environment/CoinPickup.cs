@@ -11,6 +11,7 @@ public class CoinPickup : MonoBehaviour
         if (root == null || !root.CompareTag("Player")) return;
         if (coinInventory == null) return;
         coinInventory.AddCoins(coinValue);
+        AnalyticsManager.coinsCollected++;
         Destroy(gameObject);
     }
 }

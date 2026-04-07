@@ -48,7 +48,14 @@ public class WebCutterController : MonoBehaviour
     {
         if (col == null || !col.CompareTag(webTag)) return;
 
-        col.GetComponent<WebHealth>()?.Damage();
+        WebHealth wh = col.GetComponent<WebHealth>();
+        if (wh != null)
+        {
+            AnalyticsManager.websBroken++;
+            AnalyticsManager.webBrokenPositions.Add(
+                AnalyticsManager.PosToString(col.transform.position));
+            wh.Damage();
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other) => TryCut(other);

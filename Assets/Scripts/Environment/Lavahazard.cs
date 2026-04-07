@@ -17,7 +17,9 @@ public class LavaHazard : MonoBehaviour
             if (ph != null)
             {
                 AnalyticsManager.deathsByLava++;
-                ph.TakeDamage(1); // lose 1 life, respawn at start
+                AnalyticsManager.lavaDeathPositions.Add(
+                    AnalyticsManager.PosToString(collision.transform.position));
+                ph.TakeDamage(1);
             }
         }
 

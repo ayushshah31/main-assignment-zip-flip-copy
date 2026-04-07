@@ -47,6 +47,7 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth -= damage;
         AnalyticsManager.deaths++;
+        AnalyticsManager.deathPositions.Add(AnalyticsManager.PosToString(transform.position));
         Debug.Log("Player Health: " + currentHealth + "/" + maxHealth);
 
         if (SceneManager.GetActiveScene().name == "Tutorial")

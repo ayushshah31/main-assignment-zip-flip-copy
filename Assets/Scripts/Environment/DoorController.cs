@@ -180,8 +180,6 @@ public class DoorController : MonoBehaviour
         else if (doorType == DoorType.NextLevel)
         {
             AnalyticsManager.exitReached = true;
-            AnalyticsManager.Instance.Send();
-            AnalyticsManager.ResetMetrics();
 
             PlayerHealth player = FindAnyObjectByType<PlayerHealth>();
             if (player != null) PlayerHealth.PersistHealth(player.currentHealth);
@@ -191,6 +189,13 @@ public class DoorController : MonoBehaviour
 
             KeyInventory keyInventory = FindAnyObjectByType<KeyInventory>();
             if (keyInventory != null) KeyInventory.PersistKeys(keyInventory.currentKeys);
+
+            if (SceneManager.GetActiveScene().name == "Level 2")
+            {
+                AnalyticsManager.Instance.Send();
+                AnalyticsManager.ResetMetrics();
+            }
+            // Level 1 — don't send yet, data keeps accumulating into Level 2
 
             Time.timeScale = 1f;
             SceneManager.LoadScene(nextSceneName);
