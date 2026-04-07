@@ -27,6 +27,9 @@ public class DoorController : MonoBehaviour
     public Button yesButton;
     public Button noButton;
 
+    [Header("Victory UI (Level 2 exit)")]
+    public GameObject victoryPanel;
+
     [Header("Message UI")]
     public GameObject messagePanel;
     public float messageDuration = 3f;
@@ -49,9 +52,91 @@ public class DoorController : MonoBehaviour
             confirmPanel.SetActive(false);
         }
 
+        if (victoryPanel == null && doorType == DoorType.NextLevel
+            && SceneManager.GetActiveScene().name == "Level 2")
+        {
+            GameObject found = GameObject.Find("GameCompleted Menu");
+            if (found == null)
+            {
+                // Try finding inactive objects via Canvas children
+                Canvas canvas = FindAnyObjectByType<Canvas>();
+                if (canvas != null)
+                {
+                    foreach (Transform child in canvas.transform)
+                    {
+                        if (child.name == "GameCompleted Menu")
+                        {
+                            found = child.gameObject;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (found != null) victoryPanel = found;
+        }
+
+        if (victoryPanel != null)
+        {
+            victoryPanel.SetActive(false);
+            WireVictoryButtons();
+        }
+
         if (messagePanel != null)
         {
             messagePanel.SetActive(false);
+        }
+    }
+
+    void WireVictoryButtons()
+    {
+        bool hasMainMenuBtn = false;
+        Button[] buttons = victoryPanel.GetComponentsInChildren<Button>(true);
+        foreach (Button btn in buttons)
+        {
+            string btnName = btn.gameObject.name.ToLower();
+            btn.onClick.RemoveAllListeners();
+            if (btnName.Contains("menu") || btnName.Contains("home") || btnName.Contains("main"))
+            {
+                btn.onClick.AddListener(VictoryMainMenu);
+                hasMainMenuBtn = true;
+            }
+            else
+            {
+                btn.onClick.AddListener(VictoryRestart);
+            }
+        }
+
+        if (!hasMainMenuBtn && buttons.Length > 0)
+        {
+            // Clone the Restart button to create a Main Menu button
+            Button templateBtn = buttons[0];
+            GameObject mainMenuObj = Instantiate(templateBtn.gameObject, templateBtn.transform.parent);
+            mainMenuObj.name = "MainMenu";
+
+            TextMeshProUGUI txt = mainMenuObj.GetComponentInChildren<TextMeshProUGUI>();
+            if (txt != null) txt.text = "Main Menu";
+
+            Button newBtn = mainMenuObj.GetComponent<Button>();
+            newBtn.onClick.RemoveAllListeners();
+            newBtn.onClick.AddListener(VictoryMainMenu);
+
+            // Center both buttons within the panel using middle-center anchoring
+            RectTransform panelRt = templateBtn.transform.parent.GetComponent<RectTransform>();
+            float panelWidth = panelRt != null ? panelRt.sizeDelta.x : 800f;
+            float btnWidth = 170f;
+            float spacing = 40f;
+            float totalWidth = btnWidth * 2 + spacing;
+            float startX = -totalWidth / 2f + btnWidth / 2f;
+
+            RectTransform restartRt = templateBtn.GetComponent<RectTransform>();
+            restartRt.anchorMin = new Vector2(0.5f, 0.5f);
+            restartRt.anchorMax = new Vector2(0.5f, 0.5f);
+            restartRt.anchoredPosition = new Vector2(startX, -40f);
+
+            RectTransform mainMenuRt = mainMenuObj.GetComponent<RectTransform>();
+            mainMenuRt.anchorMin = new Vector2(0.5f, 0.5f);
+            mainMenuRt.anchorMax = new Vector2(0.5f, 0.5f);
+            mainMenuRt.anchoredPosition = new Vector2(startX + btnWidth + spacing, -40f);
         }
     }
 
@@ -194,6 +279,13 @@ public class DoorController : MonoBehaviour
             {
                 AnalyticsManager.Instance.Send();
                 AnalyticsManager.ResetMetrics();
+
+                if (victoryPanel != null)
+                {
+                    victoryPanel.SetActive(true);
+                    Time.timeScale = 0f;
+                    return;
+                }
             }
             // Level 1 — don't send yet, data keeps accumulating into Level 2
 
@@ -206,6 +298,18 @@ public class DoorController : MonoBehaviour
             Time.timeScale = 1f;
             SceneManager.LoadScene(nextSceneName);
         }
+    }
+
+    public void VictoryMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Main Menu");
+    }
+
+    public void VictoryRestart()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     IEnumerator ShowBonusMessage()

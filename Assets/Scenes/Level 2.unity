@@ -3133,11 +3133,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1496135189140113707, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.527
+      value: -0.485
       objectReference: {fileID: 0}
     - target: {fileID: 1496135189140113707, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 24.737814
+      value: 24.995
       objectReference: {fileID: 0}
     - target: {fileID: 1496135189140113707, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3170,6 +3170,10 @@ PrefabInstance:
     - target: {fileID: 1496135189140113707, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
+      propertyPath: keyCost
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: noButton
