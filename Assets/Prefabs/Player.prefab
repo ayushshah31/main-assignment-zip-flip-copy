@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 2840591705318359501}
   - component: {fileID: 5683639726607243010}
   - component: {fileID: 409367226283248324}
+  - component: {fileID: 1300723692903886729}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -488,6 +489,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
   BonusStartPosition: {fileID: 0}
+--- !u!114 &1300723692903886729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6325656508910937771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c55dfd37d4a4e034fbf7d060873b917e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGravityRotation
+  downAngle: 180
+  leftAngle: -90
+  upAngle: 0
+  rightAngle: 90
 --- !u!1 &6492906521687646451
 GameObject:
   m_ObjectHideFlags: 0

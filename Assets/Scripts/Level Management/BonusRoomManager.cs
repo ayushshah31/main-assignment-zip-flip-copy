@@ -350,6 +350,8 @@ public class BonusRoomManager : MonoBehaviour
         if (mainCoinInventory != null)
             Debug.Log("[BonusRM] Coins after bonus room: " + mainCoinInventory.currentCoins);
 
+        DoorController.DisableCurrentBonusDoor();
+
         inBonusRoom = false;
         Debug.Log("[BonusRM] === BACK IN MAIN LEVEL ===");
     }
