@@ -9560,6 +9560,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Flag
       objectReference: {fileID: 0}
+    - target: {fileID: 3061994663534107072, guid: d34984990dd7016abab7934cab71cac9, type: 3}
+      propertyPath: m_Size.y
+      value: 2.3161793
+      objectReference: {fileID: 0}
+    - target: {fileID: 3061994663534107072, guid: d34984990dd7016abab7934cab71cac9, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.65808964
+      objectReference: {fileID: 0}
     - target: {fileID: 6635646310041455855, guid: d34984990dd7016abab7934cab71cac9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.926
