@@ -290,3 +290,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e219a07eacae17146a0aecbbdaff91ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebHealth
+  webShooter: {fileID: 0}
