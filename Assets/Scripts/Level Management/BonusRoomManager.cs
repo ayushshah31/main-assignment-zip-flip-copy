@@ -16,7 +16,6 @@ public class BonusRoomManager : MonoBehaviour
     private CoinInventory mainCoinInventory;
     private GamerTimer mainTimer;
     private Canvas mainCanvasRef;
-    private float savedCameraAngle;
     private float savedGravityAngle;
     private CameraGravity cameraGravity;
 
@@ -92,9 +91,8 @@ public class BonusRoomManager : MonoBehaviour
         Camera mainCam = Camera.main;
         if (mainCam != null)
         {
-            savedCameraAngle = mainCam.transform.eulerAngles.z;
             mainCam.transform.rotation = Quaternion.identity;
-            Debug.Log("[BonusRM] Camera rotation saved: " + savedCameraAngle + ", reset to 0");
+            Debug.Log("[BonusRM] Camera rotation reset to 0");
         }
         // Point camera upright for bonus room, keep following player
         if (cameraGravity != null)
@@ -328,12 +326,14 @@ public class BonusRoomManager : MonoBehaviour
         disabledObjects.Clear();
         Debug.Log("[BonusRM] Re-enabled " + reenabledCount + " objects");
 
-        // Restore camera rotation and gravity
+        // Restore camera rotation and gravity — use savedGravityAngle as the source of truth
+        // so the camera target always matches the authoritative gravity angle (avoids getting
+        // stuck on a mid-lerp value when the bonus room was entered during a flip animation).
         if (cameraGravity != null)
         {
-            cameraGravity.SetTargetAngle(savedCameraAngle);
+            cameraGravity.SetTargetAngle(savedGravityAngle);
             cameraGravity.ResetFollow();
-            Debug.Log("[BonusRM] Camera target angle restored to: " + savedCameraAngle);
+            Debug.Log("[BonusRM] Camera target angle restored to: " + savedGravityAngle);
         }
 
         // Restore gravity angle and unfreeze countdown
