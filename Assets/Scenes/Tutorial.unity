@@ -1407,7 +1407,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialTrigger
   instructionPanel: {fileID: 1667387979}
   instructionText: {fileID: 1921204668}
-  message: Aim the cursor at a wall and right-click to shoot a web!
+  message: Aim the cursor at a wall and left/right-click to shoot a web!
   displayDuration: 5
 --- !u!61 &954402038
 BoxCollider2D:
@@ -4796,11 +4796,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3294182573957497746, guid: 67a5d177f8f519c4088e5d90ce76f8c2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 41.76
+      value: 38.11
       objectReference: {fileID: 0}
     - target: {fileID: 3294182573957497746, guid: 67a5d177f8f519c4088e5d90ce76f8c2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -10.99
+      value: -8.17
       objectReference: {fileID: 0}
     - target: {fileID: 3294182573957497746, guid: 67a5d177f8f519c4088e5d90ce76f8c2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4833,6 +4833,10 @@ PrefabInstance:
     - target: {fileID: 3294182573957497746, guid: 67a5d177f8f519c4088e5d90ce76f8c2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711380182890914809, guid: 67a5d177f8f519c4088e5d90ce76f8c2, type: 3}
+      propertyPath: patrolRange
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

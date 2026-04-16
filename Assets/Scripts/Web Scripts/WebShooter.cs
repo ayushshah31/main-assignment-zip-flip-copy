@@ -149,13 +149,14 @@ public class WebShooter : MonoBehaviour
 
 
         }
-
+        /*
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
             // Revert to default cursor when over UI
             Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
             return;
         }
+        */
         UpdateCursor();
     }
 
@@ -413,8 +414,10 @@ public class WebShooter : MonoBehaviour
         if (!context.performed) return;
 
         // BLOCK: Don't shoot if pointer is over UI
+        /*
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
+        */
 
         bool onWeb = currentWebGetter != null;
         bool grounded = pm != null && pm.IsGrounded;
