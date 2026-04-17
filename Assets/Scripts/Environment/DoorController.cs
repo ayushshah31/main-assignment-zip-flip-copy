@@ -79,10 +79,16 @@ public class DoorController : MonoBehaviour
 
         if (keyInventory.currentKeys < keyCost)
         {
-            messagePopUp.messageTxt = "Need More Keys";
-            messagePopUp.messageColor = Color.white;
-            messagePopUp.messageDuration = 3f;
-            messagePopUp.MsgPopUp();
+            int keysNeeded = keyCost - keyInventory.currentKeys;
+
+            if (messagePopUp != null)
+            {
+                messagePopUp.messageTxt = "Not enough keys to enter bonus room. You need " + keysNeeded + " more key(s).";
+                messagePopUp.messageDuration = 3f;
+                messagePopUp.MsgPopUp();
+            }
+
+            return;
         }
 
         if (!keyInventory.CanSpend(keyCost))
