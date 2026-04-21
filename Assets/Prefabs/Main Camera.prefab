@@ -154,3 +154,4 @@ MonoBehaviour:
   rotationSpeed: 5
   followSmoothTime: 0.15
   offset: {x: 0, y: 0, z: -10}
+  introActive: 0

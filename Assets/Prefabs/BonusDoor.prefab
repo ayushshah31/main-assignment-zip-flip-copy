@@ -292,6 +292,7 @@ MonoBehaviour:
   doorType: 0
   keyCost: 2
   nextSceneName: Bonus Room
+  hasBeenUsed: 0
   keyInventory: {fileID: 0}
   confirmPanel: {fileID: 0}
   confirmText: {fileID: 0}

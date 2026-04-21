@@ -18,7 +18,7 @@ public class LevelMenu : MonoBehaviour
         
         int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 2);
 
-        for (int i =0; i< unlockedLevel; i++)
+        for (int i=0; i<unlockedLevel; i++)
         {
             buttons[i].interactable = true;
         }

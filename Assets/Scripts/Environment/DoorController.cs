@@ -39,7 +39,6 @@ public class DoorController : MonoBehaviour
     private bool playerInside = false;
     private bool promptShowing = false;
 
-    public MessagePopUp messagePopUp;
 
     void Start()
     {
@@ -81,12 +80,7 @@ public class DoorController : MonoBehaviour
         {
             int keysNeeded = keyCost - keyInventory.currentKeys;
 
-            if (messagePopUp != null)
-            {
-                messagePopUp.messageTxt = "Not enough keys to enter bonus room. You need " + keysNeeded + " more key(s).";
-                messagePopUp.messageDuration = 3f;
-                messagePopUp.MsgPopUp();
-            }
+            StartCoroutine(ShowBonusMessage("Not enough keys to Open the Door. You need " + keysNeeded + " more key(s)."));
 
             return;
         }
@@ -261,7 +255,7 @@ public class DoorController : MonoBehaviour
         }
     }
 
-    IEnumerator ShowBonusMessage()
+    IEnumerator ShowBonusMessage(string msgtxt)
     {
         if (messagePanel != null)
         {
@@ -270,7 +264,7 @@ public class DoorController : MonoBehaviour
             TextMeshProUGUI textComp = messagePanel.GetComponentInChildren<TextMeshProUGUI>();
             if (textComp != null)
             {
-                textComp.text = "Empty Bonus Room XD";
+                textComp.text = msgtxt;
             }
         }
 

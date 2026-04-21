@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7531166662734554863
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7620798969938952409}
+  - component: {fileID: 1995820260572460980}
+  m_Layer: 0
+  m_Name: ShopManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7620798969938952409
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7531166662734554863}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.40389, y: -6.22169, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1995820260572460980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7531166662734554863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86e62963b1607ce408a4f1438d0f8dbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopManager
+  player: {fileID: 0}
+  shopMenu: {fileID: 0}
+  playerHealth: {fileID: 0}
+  messagePopUp: {fileID: 0}
+  extraLifePickupPrefab: {fileID: 3720537157930044829, guid: dd97ade0a1f90164eba04c3d7d919fa7, type: 3}
+  timeFreezePickupPrefab: {fileID: 6584522233002678755, guid: 068b7cef44d1c094e9b2fe32b3bb32aa, type: 3}
+  webStrengthPickupPrefab: {fileID: 6875773003772742853, guid: 39fe7a7a24e674c4ab2f0cbb5a0da1f0, type: 3}
+  spawnOffset: {x: 0, y: 0, z: 0}
+  extraLifePrice: 50
+  timeFreezePrice: 25
+  webStrengthPrice: 15
