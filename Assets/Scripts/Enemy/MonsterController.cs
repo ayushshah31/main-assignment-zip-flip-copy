@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -79,7 +80,7 @@ public class MonsterController : MonoBehaviour
     bool IsGrounded(Vector2 down)
     {
         Bounds b = col.bounds;
-        Vector2 origin = (Vector2)b.center + down * (ExtentAlong(b, down) + 0.01f);
+        Vector2 origin = (Vector2)b.center + down * (ExtentAlong(b, down) + 0.02f);
 
         Debug.DrawRay(origin, down * groundCheckDist, Color.green);
         return Physics2D.Raycast(origin, down, groundCheckDist, groundMask).collider != null;
@@ -109,14 +110,26 @@ public class MonsterController : MonoBehaviour
         float extFwd = ExtentAlong(b, fwd);
         float extDown = ExtentAlong(b, down);
 
-        // Front-foot: forward + down outside collider.
-        Vector2 origin = (Vector2)b.center
-                         + fwd.normalized * (extFwd + 0.01f)
+        Vector2 center = (Vector2)b.center
+                         + fwd.normalized * (extFwd + 0.02f)
                          + down.normalized * (extDown + 0.01f);
 
-        Debug.DrawRay(origin, down.normalized * edgeCheckDist, Color.blue);
+        Vector2 side = new Vector2(-down.y, down.x).normalized;
+        float sideOffset = 0.08f;
 
-        return Physics2D.Raycast(origin, down, edgeCheckDist, groundMask).collider != null;
+        Vector2 origin1 = center;
+        Vector2 origin2 = center + side * sideOffset;
+        Vector2 origin3 = center - side * sideOffset;
+
+        Debug.DrawRay(origin1, down.normalized * edgeCheckDist, Color.blue);
+        Debug.DrawRay(origin2, down.normalized * edgeCheckDist, Color.cyan);
+        Debug.DrawRay(origin3, down.normalized * edgeCheckDist, Color.cyan);
+
+        bool hit1 = Physics2D.Raycast(origin1, down, edgeCheckDist, groundMask).collider != null;
+        bool hit2 = Physics2D.Raycast(origin2, down, edgeCheckDist, groundMask).collider != null;
+        bool hit3 = Physics2D.Raycast(origin3, down, edgeCheckDist, groundMask).collider != null;
+
+        return hit1 || hit2 || hit3;
     }
 
     float ExtentAlong(Bounds b, Vector2 dir)
