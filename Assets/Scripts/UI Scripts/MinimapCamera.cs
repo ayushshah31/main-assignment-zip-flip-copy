@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MinimapCamera : MonoBehaviour
 {
@@ -20,6 +21,23 @@ public class MinimapCamera : MonoBehaviour
         GravityManager.OnGravityFlip += HandleFlip;
 
         CalculateLevelBounds();
+        EnsureToggleOnContainer();
+    }
+
+    void EnsureToggleOnContainer()
+    {
+        if (minimapCam == null || minimapCam.targetTexture == null) return;
+
+        RawImage[] rawImages = FindObjectsByType<RawImage>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (RawImage ri in rawImages)
+        {
+            if (ri.texture != minimapCam.targetTexture) continue;
+
+            Transform containerTf = ri.transform.parent != null ? ri.transform.parent : ri.transform;
+            if (containerTf.GetComponent<MinimapToggle>() == null)
+                containerTf.gameObject.AddComponent<MinimapToggle>();
+            return;
+        }
     }
 
     void OnDestroy()
