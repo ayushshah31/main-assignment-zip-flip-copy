@@ -2144,13 +2144,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2133847571308800004, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_Size.x
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 2133847571308800004, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_Size.y
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2133847571308800004, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 13.56
+      objectReference: {fileID: 0}
+    - target: {fileID: 2133847571308800004, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 8.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6435953
+      objectReference: {fileID: 0}
+    - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.34866875
+      objectReference: {fileID: 0}
     - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.3245
+      value: -5.0341
       objectReference: {fileID: 0}
     - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.76
+      value: -17.1122
       objectReference: {fileID: 0}
     - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2158,19 +2182,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: -0.002211218
       objectReference: {fileID: 0}
     - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.7071068
+      value: -0.9999976
       objectReference: {fileID: 0}
     - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2182,11 +2206,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5224427280492805613, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -90
+      value: -180.253
       objectReference: {fileID: 0}
     - target: {fileID: 5425358698333515519, guid: ffa02e23768be984abc23da079d716db, type: 3}
       propertyPath: m_Name
       value: Lava Hazard
+      objectReference: {fileID: 0}
+    - target: {fileID: 5425358698333515519, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_TagString
+      value: Spike
+      objectReference: {fileID: 0}
+    - target: {fileID: 7926854667231087163, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 927912151841642586, guid: 7b28d5aa51e524779bde8e61fb1f617f, type: 3}
+    - target: {fileID: 7926854667231087163, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_Color.b
+      value: 0.53333336
+      objectReference: {fileID: 0}
+    - target: {fileID: 7926854667231087163, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_Color.g
+      value: 0.5372549
+      objectReference: {fileID: 0}
+    - target: {fileID: 7926854667231087163, guid: ffa02e23768be984abc23da079d716db, type: 3}
+      propertyPath: m_Color.r
+      value: 0.77254903
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
