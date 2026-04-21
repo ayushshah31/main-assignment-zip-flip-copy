@@ -411,19 +411,25 @@ public class WebShooter : MonoBehaviour
 
     public void OnShoot(InputAction.CallbackContext context)
     {
-        if (!context.performed) return;
+        bool shootFlag = true;
+
+        if (!context.performed) shootFlag = false;
 
         // BLOCK: Don't shoot if pointer is over UI
         
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-            return;
+            shootFlag = false;
 
 
         bool onWeb = currentWebGetter != null;
         bool grounded = pm != null && pm.IsGrounded;
-        if (!grounded && !onWeb) return;
+        if (!grounded && !onWeb) shootFlag = false;
 
-   
+        if (!shootFlag)
+        {
+            
+            return;
+        }
 
         ShootWeb();
     }
