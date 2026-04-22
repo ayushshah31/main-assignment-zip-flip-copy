@@ -9266,6 +9266,10 @@ PrefabInstance:
       propertyPath: messagePopUp
       value: 
       objectReference: {fileID: 614145859}
+    - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
+      propertyPath: nextSceneName
+      value: Level 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8224509904886979316, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: m_Name
       value: Door
