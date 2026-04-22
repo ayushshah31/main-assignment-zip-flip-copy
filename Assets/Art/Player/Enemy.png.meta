@@ -129,6 +129,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -136,10 +149,10 @@ TextureImporter:
       name: player_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 634
-        width: 270
-        height: 310
+        x: 77
+        y: 658
+        width: 184
+        height: 229
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -158,10 +171,10 @@ TextureImporter:
       name: player_1
       rect:
         serializedVersion: 2
-        x: 270
-        y: 634
-        width: 270
-        height: 310
+        x: 336
+        y: 658
+        width: 176
+        height: 230
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -180,10 +193,10 @@ TextureImporter:
       name: player_2
       rect:
         serializedVersion: 2
-        x: 540
-        y: 634
-        width: 270
-        height: 310
+        x: 590
+        y: 658
+        width: 178
+        height: 228
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -202,10 +215,10 @@ TextureImporter:
       name: player_3
       rect:
         serializedVersion: 2
-        x: 810
-        y: 634
-        width: 270
-        height: 310
+        x: 844
+        y: 656
+        width: 184
+        height: 229
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -224,10 +237,10 @@ TextureImporter:
       name: player_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 324
-        width: 270
-        height: 310
+        x: 76
+        y: 355
+        width: 173
+        height: 233
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -246,10 +259,10 @@ TextureImporter:
       name: player_5
       rect:
         serializedVersion: 2
-        x: 270
-        y: 324
-        width: 270
-        height: 310
+        x: 329
+        y: 346
+        width: 175
+        height: 240
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -268,10 +281,10 @@ TextureImporter:
       name: player_6
       rect:
         serializedVersion: 2
-        x: 540
-        y: 324
-        width: 270
-        height: 310
+        x: 580
+        y: 342
+        width: 186
+        height: 242
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -290,10 +303,10 @@ TextureImporter:
       name: player_7
       rect:
         serializedVersion: 2
-        x: 810
-        y: 324
-        width: 270
-        height: 310
+        x: 844
+        y: 332
+        width: 209
+        height: 253
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -312,10 +325,10 @@ TextureImporter:
       name: player_8
       rect:
         serializedVersion: 2
-        x: 0
-        y: 14
-        width: 270
-        height: 310
+        x: 79
+        y: 43
+        width: 175
+        height: 239
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -334,10 +347,10 @@ TextureImporter:
       name: player_9
       rect:
         serializedVersion: 2
-        x: 270
-        y: 14
-        width: 270
-        height: 310
+        x: 322
+        y: 35
+        width: 186
+        height: 246
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -356,10 +369,10 @@ TextureImporter:
       name: player_10
       rect:
         serializedVersion: 2
-        x: 540
-        y: 14
-        width: 270
-        height: 310
+        x: 583
+        y: 48
+        width: 179
+        height: 227
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -378,10 +391,10 @@ TextureImporter:
       name: player_11
       rect:
         serializedVersion: 2
-        x: 810
-        y: 14
-        width: 270
-        height: 310
+        x: 828
+        y: 36
+        width: 214
+        height: 248
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -27,7 +27,7 @@ public class MonsterController : MonoBehaviour
 
     Rigidbody2D rb;
     Collider2D col;
-    SpriteRenderer sr;
+    SpriteRenderer visualSr;   // use the child's renderer
 
     int dir = 1;
     float turnCdTimer = 0f;
@@ -36,8 +36,11 @@ public class MonsterController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
-        sr = GetComponent<SpriteRenderer>();
         rb.freezeRotation = true;
+
+        // Get SpriteRenderer on child named "Visual"
+        Transform visual = transform.Find("Visual");
+        visualSr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
     }
 
     void FixedUpdate()
@@ -46,7 +49,7 @@ public class MonsterController : MonoBehaviour
         {
             rb.linearVelocity = Vector2.zero;
             return;
-        } 
+        }
 
         Vector2 down = GravityManager.Instance.Down.normalized;
         Vector2 right = new Vector2(-down.y, down.x);
@@ -67,6 +70,10 @@ public class MonsterController : MonoBehaviour
             dir *= -1;
             turnCdTimer = turnCooldown;
             fwd = right * dir;
+
+            // Flip the Visual child's sprite when direction changes
+            if (visualSr != null)
+                visualSr.flipX = (dir == -1);
         }
 
         // Apply tangent patrol speed; keep gravity-axis velocity.
@@ -74,7 +81,9 @@ public class MonsterController : MonoBehaviour
         float gComp = Vector2.Dot(v, down);
         rb.linearVelocity = fwd * moveSpeed + down * gComp;
 
-        if (sr != null) sr.flipX = (dir == -1);
+        // Optional: also set flip in every frame (safer if you modify dir elsewhere)
+        if (visualSr != null)
+            visualSr.flipX = (dir == -1); // or dir < 0
     }
 
     bool IsGrounded(Vector2 down)

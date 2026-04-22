@@ -2152,8 +2152,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294176350
-  m_fontColor: {r: 0.36862746, g: 0.9333334, b: 0.95294124, a: 1}
+    rgba: 4289636775
+  m_fontColor: {r: 0.65337837, g: 0.6607885, b: 0.6830188, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5203,7 +5203,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 5802042968885477612, guid: 64e0df2c24790ba4287883a11291ed22, type: 3}
+  m_Sprite: {fileID: 7011366095371271627, guid: 8ef538238565df14ca34c6701651531c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
