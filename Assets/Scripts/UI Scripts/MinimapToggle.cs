@@ -140,5 +140,19 @@ public class MinimapToggle : MonoBehaviour, IPointerClickHandler
     {
         if (blockerGO != null) Destroy(blockerGO);
         isExpanded = false;
+        if (animCoroutine != null)
+        {
+            StopCoroutine(animCoroutine);
+            animCoroutine = null;
+        }
+
+        if (rt != null)
+        {
+            rt.anchorMin = collapsedAnchorMin;
+            rt.anchorMax = collapsedAnchorMax;
+            rt.pivot = collapsedPivot;
+            rt.anchoredPosition = collapsedAnchoredPos;
+            rt.sizeDelta = collapsedSize;
+        }
     }
 }

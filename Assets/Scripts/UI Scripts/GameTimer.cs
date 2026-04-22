@@ -13,4 +13,19 @@ public class GamerTimer : MonoBehaviour
         int seconds = Mathf.FloorToInt(elapsedTime % 60);
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
     }
+
+    public void SetOverrideText(string text)
+    {
+        if (timerText != null) timerText.text = text;
+    }
+
+    public void SetOverrideColor(Color c)
+    {
+        if (timerText != null) timerText.color = c;
+    }
+
+    public Color GetTextColor()
+    {
+        return timerText != null ? timerText.color : Color.white;
+    }
 }

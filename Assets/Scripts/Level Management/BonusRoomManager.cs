@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
 
 public class BonusRoomManager : MonoBehaviour
 {
@@ -16,6 +15,7 @@ public class BonusRoomManager : MonoBehaviour
     private CoinInventory mainCoinInventory;
     private GamerTimer mainTimer;
     private Canvas mainCanvasRef;
+    private GameObject minimapContainer;
     private float savedGravityAngle;
     private CameraGravity cameraGravity;
 
@@ -85,6 +85,15 @@ public class BonusRoomManager : MonoBehaviour
 
         mainCanvasRef = FindAnyObjectByType<Canvas>();
         Debug.Log("[BonusRM] Main Canvas found: " + (mainCanvasRef != null));
+
+        // Hide the minimap during bonus room (its camera would otherwise freeze on a stale main-level frame)
+        MinimapToggle toggle = FindAnyObjectByType<MinimapToggle>();
+        if (toggle != null)
+        {
+            minimapContainer = toggle.gameObject;
+            minimapContainer.SetActive(false);
+            Debug.Log("[BonusRM] Minimap hidden");
+        }
 
         // Save and reset camera rotation + gravity for bonus room
         cameraGravity = FindAnyObjectByType<CameraGravity>();
@@ -217,55 +226,12 @@ public class BonusRoomManager : MonoBehaviour
         // Wait one frame so all Destroy() calls from setup are processed
         yield return null;
 
-        GameObject timerPanel = null;
-        TextMeshProUGUI timerText = null;
-
-        if (mainCanvasRef != null)
+        if (mainTimer == null)
         {
-            // Get font from an existing text in the canvas
-            TextMeshProUGUI existingText = mainCanvasRef.GetComponentInChildren<TextMeshProUGUI>(true);
-
-            // Create dark background panel
-            timerPanel = new GameObject("BonusTimerPanel");
-            timerPanel.transform.SetParent(mainCanvasRef.transform, false);
-
-            UnityEngine.UI.Image bg = timerPanel.AddComponent<UnityEngine.UI.Image>();
-            bg.color = new Color(0.1f, 0.1f, 0.15f, 0.85f);
-            bg.raycastTarget = false;
-
-            RectTransform panelRt = timerPanel.GetComponent<RectTransform>();
-            panelRt.anchorMin = new Vector2(0f, 0f);
-            panelRt.anchorMax = new Vector2(0f, 0f);
-            panelRt.pivot = new Vector2(0f, 0f);
-            panelRt.anchoredPosition = new Vector2(15f, 15f);
-            panelRt.sizeDelta = new Vector2(380f, 90f);
-
-            timerPanel.transform.SetAsLastSibling();
-
-            // Create text as child
-            GameObject textObj = new GameObject("BonusTimerText");
-            textObj.transform.SetParent(timerPanel.transform, false);
-
-            timerText = textObj.AddComponent<TextMeshProUGUI>();
-            if (existingText != null && existingText.font != null)
-                timerText.font = existingText.font;
-            timerText.fontSize = 42;
-            timerText.color = Color.white;
-            timerText.alignment = TextAlignmentOptions.Center;
-            timerText.raycastTarget = false;
-
-            RectTransform textRt = textObj.GetComponent<RectTransform>();
-            textRt.anchorMin = Vector2.zero;
-            textRt.anchorMax = Vector2.one;
-            textRt.offsetMin = Vector2.zero;
-            textRt.offsetMax = Vector2.zero;
-
-            Debug.Log("[BonusRM] Bonus timer created, font=" + (timerText.font != null));
+            Debug.LogWarning("[BonusRM] No GamerTimer found — bonus countdown will not be visible");
         }
-        else
-        {
-            Debug.LogWarning("[BonusRM] No main canvas for timer!");
-        }
+
+        Color originalColor = mainTimer != null ? mainTimer.GetTextColor() : Color.white;
 
         float remaining = duration;
         while (remaining > 0f)
@@ -275,22 +241,22 @@ public class BonusRoomManager : MonoBehaviour
             int mins = secs / 60;
             int s = secs % 60;
 
-            if (timerText != null)
+            if (mainTimer != null)
             {
-                timerText.text = string.Format("Bonus Room  {0:00}:{1:00}", mins, s);
+                mainTimer.SetOverrideText(string.Format("{0:00}:{1:00}", mins, s));
 
                 if (remaining <= 10f)
                 {
                     // Flash red/white every 0.5s
                     bool flash = (Mathf.FloorToInt(Time.time * 2f) % 2 == 0);
-                    timerText.color = flash ? Color.red : Color.white;
+                    mainTimer.SetOverrideColor(flash ? Color.red : Color.white);
                 }
             }
             yield return null;
         }
 
-        if (timerPanel != null)
-            Destroy(timerPanel);
+        if (mainTimer != null)
+            mainTimer.SetOverrideColor(originalColor);
 
         Debug.Log("[BonusRM] Bonus countdown finished, exiting");
         ExitBonusRoom();
@@ -346,6 +312,12 @@ public class BonusRoomManager : MonoBehaviour
 
         if (mainTimer != null)
             mainTimer.enabled = true;
+
+        if (minimapContainer != null)
+        {
+            minimapContainer.SetActive(true);
+            Debug.Log("[BonusRM] Minimap restored");
+        }
 
         if (mainCoinInventory != null)
             Debug.Log("[BonusRM] Coins after bonus room: " + mainCoinInventory.currentCoins);
