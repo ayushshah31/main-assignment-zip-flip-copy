@@ -1,10 +1,43 @@
 fileFormatVersion: 2
-guid: 5bca4fe55a4254b69a97d09355ed5697
+guid: ac1ce9a66cee6484e85644fc60c7eb7a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7443756053782179069
-    second: background_0
+      213: -6805401224848634604
+    second: non-stick wall art_0
+  - first:
+      213: 5347962995517066632
+    second: non-stick wall art_1
+  - first:
+      213: 5039118556306383441
+    second: non-stick wall art_2
+  - first:
+      213: 5765810162225229217
+    second: non-stick wall art_3
+  - first:
+      213: 6160238974109591712
+    second: non-stick wall art_4
+  - first:
+      213: -1807733768179795223
+    second: non-stick wall art_5
+  - first:
+      213: 2898572775700989610
+    second: non-stick wall art_6
+  - first:
+      213: -3271392831527817782
+    second: non-stick wall art_7
+  - first:
+      213: 4025986123135310227
+    second: non-stick wall art_8
+  - first:
+      213: 2798439072538446365
+    second: non-stick wall art_9
+  - first:
+      213: 8463667998232227346
+    second: non-stick wall art_10
+  - first:
+      213: 956972593254318356
+    second: non-stick wall art_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,27 +129,40 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: background_0
+      name: non-stick wall art_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1500
-        height: 668
+        x: 192
+        y: 425
+        width: 1002
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 30356abce4772b890800000000000000
-      internalID: -7443756053782179069
+      spriteID: 0a8a15765b09d7550800000000000000
+      internalID: 6160238974109591712
       vertices: []
       indices: 
       edges: []
@@ -125,7 +171,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 1796ea3fb425299429d9e73ac57af4e8
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +181,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      background_0: -7443756053782179069
+      non-stick wall art_0: -6805401224848634604
+      non-stick wall art_1: 5347962995517066632
+      non-stick wall art_10: 8463667998232227346
+      non-stick wall art_11: 956972593254318356
+      non-stick wall art_2: 5039118556306383441
+      non-stick wall art_3: 5765810162225229217
+      non-stick wall art_4: 6160238974109591712
+      non-stick wall art_5: -1807733768179795223
+      non-stick wall art_6: 2898572775700989610
+      non-stick wall art_7: -3271392831527817782
+      non-stick wall art_8: 4025986123135310227
+      non-stick wall art_9: 2798439072538446365
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

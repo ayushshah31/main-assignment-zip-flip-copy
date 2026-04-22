@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: e9aa90f868c36c54eb8babc13bd4d895
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4037674781951370366
+    second: Doort_Art_0
+  - first:
+      213: -6086761663838194763
+    second: Doort_Art_1
+  - first:
+      213: 7238760710874919209
+    second: Doort_Art_2
+  - first:
+      213: 8674988955721405263
+    second: Doort_Art_3
+  - first:
+      213: 3333006232950660233
+    second: Doort_Art_4
+  - first:
+      213: -5917181054991904754
+    second: Doort_Art_5
+  - first:
+      213: 8172271652140977611
+    second: Doort_Art_6
+  - first:
+      213: 6181815990268683316
+    second: Doort_Art_7
+  - first:
+      213: -1877027020803641087
+    second: Doort_Art_8
+  - first:
+      213: 7043558205867182273
+    second: Doort_Art_9
+  - first:
+      213: -8481652609168364938
+    second: Doort_Art_10
+  - first:
+      213: -3482732784779299853
+    second: Doort_Art_11
+  - first:
+      213: 7039534934209234206
+    second: Doort_Art_12
+  - first:
+      213: 3670886799571498603
+    second: Doort_Art_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Doort_Art_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 160
+        width: 367
+        height: 586
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b5c37ad2c47f7c0800000000000000
+      internalID: -4037674781951370366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_1
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 391
+        width: 273
+        height: 358
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3757a048a778ba0800000000000000
+      internalID: -6086761663838194763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_2
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 393
+        width: 301
+        height: 356
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921f0c1938e357460800000000000000
+      internalID: 7238760710874919209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_3
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 400
+        width: 334
+        height: 368
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4316304e70c36870800000000000000
+      internalID: 8674988955721405263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_4
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 15
+        width: 270
+        height: 364
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98cdf258287314e20800000000000000
+      internalID: 3333006232950660233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_5
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 18
+        width: 233
+        height: 357
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0059895e23f1eda0800000000000000
+      internalID: -5917181054991904754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_6
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 233
+        width: 125
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd8bd1e4cdb96170800000000000000
+      internalID: 8172271652140977611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_7
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 234
+        width: 96
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4346bc6f3e83ac550800000000000000
+      internalID: 6181815990268683316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_8
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 250
+        width: 97
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10170379ed573f5e0800000000000000
+      internalID: -1877027020803641087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_9
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 250
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8408faedebfb160800000000000000
+      internalID: 7043558205867182273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_10
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 27
+        width: 75
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a2142c3ed1b4a80800000000000000
+      internalID: -8481652609168364938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_11
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 66
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f37f9b0cf8daafc0800000000000000
+      internalID: -3482732784779299853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_12
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 91
+        width: 74
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e158e71c9b371b160800000000000000
+      internalID: 7039534934209234206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doort_Art_13
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 38
+        width: 102
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b663123581c91f230800000000000000
+      internalID: 3670886799571498603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ec6c503f3055e1e48953c05df7aae181
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Doort_Art_0: -4037674781951370366
+      Doort_Art_1: -6086761663838194763
+      Doort_Art_10: -8481652609168364938
+      Doort_Art_11: -3482732784779299853
+      Doort_Art_12: 7039534934209234206
+      Doort_Art_13: 3670886799571498603
+      Doort_Art_2: 7238760710874919209
+      Doort_Art_3: 8674988955721405263
+      Doort_Art_4: 3333006232950660233
+      Doort_Art_5: -5917181054991904754
+      Doort_Art_6: 8172271652140977611
+      Doort_Art_7: 6181815990268683316
+      Doort_Art_8: -1877027020803641087
+      Doort_Art_9: 7043558205867182273
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
