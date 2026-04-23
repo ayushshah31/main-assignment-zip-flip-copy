@@ -65,6 +65,14 @@ public class GravityManager : MonoBehaviour
         }
     }
 
+    public string NextTurnArrow
+    {
+        get
+        {
+            return _nextDelta > 0f ? "→" : "←";
+        }
+    }
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -92,8 +100,8 @@ public class GravityManager : MonoBehaviour
         if (timeLeft <= 10 && timeLeft >= 0 && timeLeft != lastTimeShown)
         {
 
-            messagePopUp.messageTxt = 
-                string.Format("Gravity Flip in {0}s", timeLeft);
+            messagePopUp.messageTxt =
+                string.Format("Gravity flips in {0}s\nNext turn: <size=130%>{1}</size>", timeLeft, NextTurnArrow);
 
             messagePopUp.messageDuration = 1f;
             messagePopUp.messageColor = Color.red;
