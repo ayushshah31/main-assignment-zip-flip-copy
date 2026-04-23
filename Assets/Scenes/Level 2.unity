@@ -3026,6 +3026,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd4dfe3434a7b9a489bc463b600cbe11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopMenu
+--- !u!1 &1233695787 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9190192552677214595, guid: 164990dd20ef73e409a6aa4eefb70ba5, type: 3}
+  m_PrefabInstance: {fileID: 614145857}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1270483404
 GameObject:
   m_ObjectHideFlags: 0
@@ -3295,6 +3300,10 @@ PrefabInstance:
       value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
+      propertyPath: doorType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: noButton
       value: 
       objectReference: {fileID: 614145861}
@@ -3306,6 +3315,10 @@ PrefabInstance:
       propertyPath: confirmText
       value: 
       objectReference: {fileID: 614145863}
+    - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
+      propertyPath: hasBeenUsed
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: confirmPanel
       value: 
@@ -3322,6 +3335,10 @@ PrefabInstance:
       propertyPath: nextSceneName
       value: Level 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
+      propertyPath: GameCompletedMenu
+      value: 
+      objectReference: {fileID: 1233695787}
     - target: {fileID: 8224509904886979316, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: m_Name
       value: Door
