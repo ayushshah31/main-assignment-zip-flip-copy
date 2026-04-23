@@ -1,4 +1,5 @@
 // PlayerMovement.cs
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
@@ -9,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     public Rigidbody2D rb;
     public Transform groundCheck;
     public LayerMask groundLayer;
+    public SpriteRenderer visualSr;   // let the user drag the Visual's SpriteRenderer here
 
     [Header("Move")]
     public float moveSpeed = 4f;
@@ -27,6 +29,12 @@ public class PlayerMovement : MonoBehaviour
     [Header("Direction (web)")]
     public bool forwardIsRight = true;
 
+    [SerializeField] private Animator playerAnimator;
+
+    
+
+
+
     float horizontal;
     float vertical;
     bool isGrounded;
@@ -41,6 +49,8 @@ public class PlayerMovement : MonoBehaviour
     Vector2 _cachedAxis;
     float _cachedHalfLen;
 
+    float lastHorizontal = 0f;   // track previous input direction
+
     public bool IsGrounded => isGrounded;
 
     bool IsOnWeb =>
@@ -52,6 +62,16 @@ public class PlayerMovement : MonoBehaviour
     {
         webShooter = GetComponent<WebShooter>();
         if (rb == null) rb = GetComponent<Rigidbody2D>();
+
+        // Optional: find Visual child automatically instead of dragging
+        if (visualSr == null)
+        {
+            Transform visual = transform.Find("Visual");
+            visualSr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+        }
+
+        if (playerAnimator == null)
+            playerAnimator = GetComponent<Animator>();
     }
 
     void Update()
@@ -62,6 +82,22 @@ public class PlayerMovement : MonoBehaviour
             groundCheckRadius,
             groundLayer
         );
+
+        // Update isRunning based on horizontal movement
+        bool isRunningNow = !Mathf.Approximately(horizontal, 0f);
+        if (playerAnimator != null)
+            playerAnimator.SetBool("isRunning", isRunningNow);
+
+        // Detect direction change and flip Visual sprite
+        if (!Mathf.Approximately(horizontal, 0f))
+        {
+            if (Mathf.Sign(horizontal) != Mathf.Sign(lastHorizontal))
+            {
+                if (visualSr != null)
+                    visualSr.flipX = (Mathf.Sign(horizontal) == -1.0f);
+            }
+            lastHorizontal = horizontal;
+        }
     }
 
     void FixedUpdate()
@@ -104,7 +140,6 @@ public class PlayerMovement : MonoBehaviour
     {
         if (forwardIsRight)
             return angleDeg >= -90f && angleDeg <= 90f;
-
         return (angleDeg >= 90f && angleDeg <= 180f) ||
                (angleDeg >= -180f && angleDeg <= -90f);
     }
@@ -121,7 +156,6 @@ public class PlayerMovement : MonoBehaviour
         List<BoxCollider2D> overlapping = webShooter.GetOverlappingWebs();
         bool isJunction = overlapping != null && overlapping.Count >= 2;
 
-        // Junction switching (up/down). Left/right stays on current.
         if (isJunction)
         {
             if (vertical > 0.5f) { SwitchToMaxAngle(overlapping); return; }
@@ -129,7 +163,6 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            // Not junction: Down drops
             if (vertical < -0.5f)
             {
                 DoDetachDrop();
@@ -147,8 +180,6 @@ public class PlayerMovement : MonoBehaviour
             _lastWeb = web;
         }
 
-        // Align A/D input with screen direction: if the web axis points
-        // opposite to screen-right (e.g. after 180° gravity flip), negate input
         float dot = Vector2.Dot(_cachedAxis, GravityManager.Instance.GetRight());
         float axisSign = (Mathf.Abs(dot) < 0.01f) ? 1f : Mathf.Sign(dot);
         _webS += horizontal * axisSign * webMoveSpeed * Time.fixedDeltaTime;
@@ -157,6 +188,19 @@ public class PlayerMovement : MonoBehaviour
         Vector2 newPos = _cachedCenter + _cachedAxis * _webS;
         rb.MovePosition(newPos);
         rb.linearVelocity = Vector2.zero;
+
+        // Also flip Visual while on webs when direction changes
+        if (!Mathf.Approximately(horizontal, 0f))
+        {
+            if (Mathf.Sign(horizontal) != Mathf.Sign(lastHorizontal))
+            {
+                if (visualSr != null)
+                    visualSr.flipX = Mathf.Sign(horizontal) == -1.0f;
+            }
+            lastHorizontal = horizontal;
+        }
+        
+
     }
 
     void DoDetachDrop()
@@ -185,10 +229,8 @@ public class PlayerMovement : MonoBehaviour
         {
             var w = webs[i];
             if (w == null || w == current) continue;
-
             float a = GetWebAngleDeg(w);
             if (!IsAngleInForwardHalf(a)) continue;
-
             if (a > bestA) { bestA = a; best = w; }
         }
 
@@ -199,10 +241,8 @@ public class PlayerMovement : MonoBehaviour
             {
                 var w = webs[i];
                 if (w == null) continue;
-
                 float a = GetWebAngleDeg(w);
                 if (!IsAngleInOtherHalf(a)) continue;
-
                 if (a > bestA) { bestA = a; best = w; }
             }
         }
@@ -224,10 +264,8 @@ public class PlayerMovement : MonoBehaviour
         {
             var w = webs[i];
             if (w == null || w == current) continue;
-
             float a = GetWebAngleDeg(w);
             if (!IsAngleInForwardHalf(a)) continue;
-
             if (a < bestA) { bestA = a; best = w; }
         }
 
@@ -238,10 +276,8 @@ public class PlayerMovement : MonoBehaviour
             {
                 var w = webs[i];
                 if (w == null) continue;
-
                 float a = GetWebAngleDeg(w);
                 if (!IsAngleInOtherHalf(a)) continue;
-
                 if (a < bestA) { bestA = a; best = w; }
             }
         }
@@ -268,7 +304,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (webShooter != null && webShooter.currentWebGetter != null)
         {
-            DoDetachJump(0.06f); // a bit longer to avoid edge cases
+            DoDetachJump(0.06f);
             Vector2 dir = (gm.GetRight() * horizontal + gm.Up).normalized;
             rb.linearVelocity = dir * jumpForce;
             return;

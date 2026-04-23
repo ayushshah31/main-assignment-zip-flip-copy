@@ -457,6 +457,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3711380182890914809, guid: 67a5d177f8f519c4088e5d90ce76f8c2, type: 3}
+      propertyPath: patrolRange
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1437,11 +1441,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7146413730707896887, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.09
+      value: -4.5075
       objectReference: {fileID: 0}
     - target: {fileID: 7146413730707896887, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.87
+      value: -2.6032
       objectReference: {fileID: 0}
     - target: {fileID: 7146413730707896887, guid: c475f452ae32e6942bf3e037c8004228, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2141,6 +2145,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1399452125914681743, guid: 873fb823507ff2c4496e03a518e30be6, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23bb00674b7845f489348078a6bcf958, type: 2}
     - target: {fileID: 6140055291918362377, guid: 873fb823507ff2c4496e03a518e30be6, type: 3}
       propertyPath: m_Name
       value: Monster
@@ -6292,6 +6300,14 @@ PrefabInstance:
     - target: {fileID: 3294182573957497746, guid: 67a5d177f8f519c4088e5d90ce76f8c2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711380182890914809, guid: 67a5d177f8f519c4088e5d90ce76f8c2, type: 3}
+      propertyPath: patrolRange
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7010045684448074460, guid: 67a5d177f8f519c4088e5d90ce76f8c2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.74
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

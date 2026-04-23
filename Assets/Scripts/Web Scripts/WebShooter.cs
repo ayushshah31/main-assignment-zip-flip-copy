@@ -68,6 +68,8 @@ public class WebShooter : MonoBehaviour
 
     private readonly List<WebLine> activeWebs = new List<WebLine>();
 
+    [SerializeField] private Animator playerAnimator;
+
     IEnumerator FlashRed(LineRenderer lr)
     {
         if (lr == null || lr.gameObject == null) yield break;
@@ -102,6 +104,9 @@ public class WebShooter : MonoBehaviour
         if (rb == null) rb = GetComponentInParent<Rigidbody2D>();
 
         mainCamera = Camera.main; 
+
+        if (playerAnimator == null)
+            playerAnimator = GetComponent<Animator>();
     }
 
     void Update()
@@ -158,6 +163,7 @@ public class WebShooter : MonoBehaviour
         }
         */
         UpdateCursor();
+
     }
 
     void UpdateCursor()
@@ -434,6 +440,12 @@ public class WebShooter : MonoBehaviour
         ShootWeb();
     }
 
+    private IEnumerator DelayCreateWebLine(float delay, Vector2 start, Vector2 hit)
+    {
+        yield return new WaitForSeconds(delay);
+        CreateWebLine(start, hit);
+    }
+
     void ShootWeb()
     {
         if (Camera.main == null) return;
@@ -507,7 +519,11 @@ public class WebShooter : MonoBehaviour
             startPoint = closest;
         }
         Debug.Log($"start={startPoint} hit={hitPoint} len={(hitPoint-startPoint).magnitude} hit={validHit.collider?.name}");
-        CreateWebLine(startPoint, hitPoint);
+
+        if (playerAnimator != null)
+            playerAnimator.SetTrigger("isShooting");
+
+        StartCoroutine(DelayCreateWebLine(0.3f, startPoint, hitPoint));
     }
 
     // ===== Web creation / cleanup =====

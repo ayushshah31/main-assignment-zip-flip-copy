@@ -10,6 +10,8 @@ public class WebCutterController : MonoBehaviour
     public string webTag = "Web";
 
     Rigidbody2D rb;
+    SpriteRenderer visualSr;   // will point to the "Visual" child's renderer
+
     float startX;
     int dir = 1;
 
@@ -19,6 +21,10 @@ public class WebCutterController : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
+
+        // Get SpriteRenderer on child named "Visual"
+        Transform visual = transform.Find("Visual");
+        visualSr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
     }
 
     void Start()
@@ -38,8 +44,20 @@ public class WebCutterController : MonoBehaviour
         float minX = startX - patrolRange;
         float maxX = startX + patrolRange;
 
-        if (p.x >= maxX) { p.x = maxX; dir = -1; }
-        else if (p.x <= minX) { p.x = minX; dir = 1; }
+        if (p.x >= maxX)
+        {
+            p.x = maxX;
+            dir = -1;
+            // Flip the Visual sprite when changing to left
+            if (visualSr != null) visualSr.flipX = true;
+        }
+        else if (p.x <= minX)
+        {
+            p.x = minX;
+            dir = 1;
+            // Flip the Visual sprite when changing to right
+            if (visualSr != null) visualSr.flipX = false;
+        }
 
         rb.MovePosition(p);
     }

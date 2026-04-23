@@ -1,0 +1,592 @@
+fileFormatVersion: 2
+guid: 41ad4f55315c23f4cbb80baec9428d13
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5255325252598048012
+    second: Web-cutter-art_0
+  - first:
+      213: 1592958720629961689
+    second: Web-cutter-art_1
+  - first:
+      213: 4530355574093759440
+    second: Web-cutter-art_2
+  - first:
+      213: 6109385380927170004
+    second: Web-cutter-art_3
+  - first:
+      213: -3203658748770913190
+    second: Web-cutter-art_4
+  - first:
+      213: 311599776130137711
+    second: Web-cutter-art_5
+  - first:
+      213: 4298449019702303172
+    second: Web-cutter-art_6
+  - first:
+      213: -9207128037409014767
+    second: Web-cutter-art_7
+  - first:
+      213: -5524218283255008595
+    second: Web-cutter-art_8
+  - first:
+      213: 3088221281567026441
+    second: Web-cutter-art_9
+  - first:
+      213: 3086007484603125373
+    second: Web-cutter-art_10
+  - first:
+      213: -8856928017515624557
+    second: Web-cutter-art_11
+  - first:
+      213: -3371673525447572062
+    second: Web-cutter-art_12
+  - first:
+      213: 7888944691670231217
+    second: Web-cutter-art_13
+  - first:
+      213: 7926369382855528138
+    second: Web-cutter-art_14
+  - first:
+      213: -3791554298249314857
+    second: Web-cutter-art_15
+  - first:
+      213: -8295385341470204849
+    second: Web-cutter-art_16
+  - first:
+      213: 3507510987077304977
+    second: Web-cutter-art_17
+  - first:
+      213: -217302577696269790
+    second: Web-cutter-art_18
+  - first:
+      213: -8945667101550077022
+    second: Web-cutter-art_19
+  - first:
+      213: 4723003595611862005
+    second: Web-cutter-art_20
+  - first:
+      213: 5362897730511099958
+    second: Web-cutter-art_21
+  - first:
+      213: -1638580424626474293
+    second: Web-cutter-art_22
+  - first:
+      213: -2005370948521877202
+    second: Web-cutter-art_23
+  - first:
+      213: -4085763443168751395
+    second: Web-cutter-art_24
+  - first:
+      213: 1006957810137515576
+    second: Web-cutter-art_25
+  - first:
+      213: 221530700768826361
+    second: Web-cutter-art_26
+  - first:
+      213: -7619204236604415199
+    second: Web-cutter-art_27
+  - first:
+      213: -6538515456404702361
+    second: Web-cutter-art_28
+  - first:
+      213: -2163468724395071181
+    second: Web-cutter-art_29
+  - first:
+      213: 714615466824772910
+    second: Web-cutter-art_30
+  - first:
+      213: 6630066113295278447
+    second: Web-cutter-art_31
+  - first:
+      213: 206574979132352815
+    second: Web-cutter-art_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Web-cutter-art_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 553
+        width: 213
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c052f3c297aaee840800000000000000
+      internalID: 5255325252598048012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_1
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 556
+        width: 217
+        height: 167
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3720d34835b1610800000000000000
+      internalID: 1592958720629961689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_2
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 556
+        width: 218
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3c11c446e0fde30800000000000000
+      internalID: 4530355574093759440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_3
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 506
+        width: 223
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5e02292a5e8c450800000000000000
+      internalID: 6109385380927170004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_4
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 516
+        width: 218
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54ffe977515a83d0800000000000000
+      internalID: -3203658748770913190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_10
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 289
+        width: 219
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e47f5f473b3da20800000000000000
+      internalID: 3086007484603125373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_11
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 281
+        width: 221
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 397c6c2e4eed51580800000000000000
+      internalID: -8856928017515624557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_12
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 280
+        width: 220
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5cb11eac86531d0800000000000000
+      internalID: -3371673525447572062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_13
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 311
+        width: 219
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b825bf46692b7d60800000000000000
+      internalID: 7888944691670231217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_14
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 339
+        width: 219
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acec2af35fe100e60800000000000000
+      internalID: 7926369382855528138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_18
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 83
+        width: 212
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a13a7f47cfbfcf0800000000000000
+      internalID: -217302577696269790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_20
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 81
+        width: 212
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f376552fba7b8140800000000000000
+      internalID: 4723003595611862005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_22
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 106
+        width: 220
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2fa3e09c79249e0800000000000000
+      internalID: -1638580424626474293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_24
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 71
+        width: 222
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd056a5bbc37c47c0800000000000000
+      internalID: -4085763443168751395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Web-cutter-art_26
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 41
+        width: 219
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f35b26aff8031300800000000000000
+      internalID: 221530700768826361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 077a021f90bc362459b7cd839971011f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Web-cutter-art_0: 5255325252598048012
+      Web-cutter-art_1: 1592958720629961689
+      Web-cutter-art_10: 3086007484603125373
+      Web-cutter-art_11: -8856928017515624557
+      Web-cutter-art_12: -3371673525447572062
+      Web-cutter-art_13: 7888944691670231217
+      Web-cutter-art_14: 7926369382855528138
+      Web-cutter-art_15: -3791554298249314857
+      Web-cutter-art_16: -8295385341470204849
+      Web-cutter-art_17: 3507510987077304977
+      Web-cutter-art_18: -217302577696269790
+      Web-cutter-art_19: -8945667101550077022
+      Web-cutter-art_2: 4530355574093759440
+      Web-cutter-art_20: 4723003595611862005
+      Web-cutter-art_21: 5362897730511099958
+      Web-cutter-art_22: -1638580424626474293
+      Web-cutter-art_23: -2005370948521877202
+      Web-cutter-art_24: -4085763443168751395
+      Web-cutter-art_25: 1006957810137515576
+      Web-cutter-art_26: 221530700768826361
+      Web-cutter-art_27: -7619204236604415199
+      Web-cutter-art_28: -6538515456404702361
+      Web-cutter-art_29: -2163468724395071181
+      Web-cutter-art_3: 6109385380927170004
+      Web-cutter-art_30: 714615466824772910
+      Web-cutter-art_31: 6630066113295278447
+      Web-cutter-art_32: 206574979132352815
+      Web-cutter-art_4: -3203658748770913190
+      Web-cutter-art_5: 311599776130137711
+      Web-cutter-art_6: 4298449019702303172
+      Web-cutter-art_7: -9207128037409014767
+      Web-cutter-art_8: -5524218283255008595
+      Web-cutter-art_9: 3088221281567026441
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: b55b286ee93a25c4c8bc54fb3691a980
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7514085990371890243
+    second: player_idle_art_0
+  - first:
+      213: -1731556555822462290
+    second: player_idle_art_1
+  - first:
+      213: 254308589816873677
+    second: player_idle_art_2
+  - first:
+      213: 2660867324792081097
+    second: player_idle_art_3
+  - first:
+      213: -2133414761426635682
+    second: player_idle_art_4
+  - first:
+      213: -7085502639091922852
+    second: player_idle_art_5
+  - first:
+      213: -5052581697491683361
+    second: player_idle_art_6
+  - first:
+      213: 1948158725711074541
+    second: player_idle_art_7
+  - first:
+      213: 9079209469146302147
+    second: player_idle_art_8
+  - first:
+      213: -4601192380872891966
+    second: player_idle_art_9
+  - first:
+      213: 7193324745616561289
+    second: player_idle_art_10
+  - first:
+      213: -5118189105603423440
+    second: player_idle_art_11
+  - first:
+      213: 8974566977600410338
+    second: player_idle_art_12
+  - first:
+      213: 3567375281072315893
+    second: player_idle_art_13
+  - first:
+      213: -30209209651403687
+    second: player_idle_art_14
+  - first:
+      213: 5411004962772130207
+    second: player_idle_art_15
+  - first:
+      213: 2301417161553260418
+    second: player_idle_art_16
+  - first:
+      213: 1804568386507440879
+    second: player_idle_art_17
+  - first:
+      213: -924156752557700475
+    second: player_idle_art_18
+  - first:
+      213: -1759649653392178173
+    second: player_idle_art_19
+  - first:
+      213: -4235358567463290804
+    second: player_idle_art_20
+  - first:
+      213: -7594804800742122743
+    second: player_idle_art_21
+  - first:
+      213: -6372396640802555071
+    second: player_idle_art_22
+  - first:
+      213: 6995630414858696066
+    second: player_idle_art_23
+  - first:
+      213: 8709560999910430690
+    second: player_idle_art_24
+  - first:
+      213: -3938992906379469296
+    second: player_idle_art_25
+  - first:
+      213: 8561419397363798844
+    second: player_idle_art_26
+  - first:
+      213: 7320557184761607911
+    second: player_idle_art_27
+  - first:
+      213: -8543269823589953159
+    second: player_idle_art_28
+  - first:
+      213: -9213171367574225436
+    second: player_idle_art_29
+  - first:
+      213: -5392261090186134684
+    second: player_idle_art_30
+  - first:
+      213: 7048632429891384161
+    second: player_idle_art_31
+  - first:
+      213: -930819219976596498
+    second: player_idle_art_32
+  - first:
+      213: -3660822450950536678
+    second: player_idle_art_33
+  - first:
+      213: 104224703113461293
+    second: player_idle_art_34
+  - first:
+      213: -7280698579552681442
+    second: player_idle_art_35
+  - first:
+      213: -7508484555200792173
+    second: player_idle_art_36
+  - first:
+      213: -3067512348178828765
+    second: player_idle_art_37
+  - first:
+      213: -2994196434405794646
+    second: player_idle_art_38
+  - first:
+      213: -709200618240736555
+    second: player_idle_art_39
+  - first:
+      213: -5664574792117004027
+    second: player_idle_art_40
+  - first:
+      213: -6093678470424070824
+    second: player_idle_art_41
+  - first:
+      213: -3589587337411781176
+    second: player_idle_art_42
+  - first:
+      213: 3276160479513233129
+    second: player_idle_art_43
+  - first:
+      213: 8666240474248863670
+    second: player_idle_art_44
+  - first:
+      213: -8319685744655196420
+    second: player_idle_art_45
+  - first:
+      213: 3130876437592172597
+    second: player_idle_art_46
+  - first:
+      213: -5553078239025991322
+    second: player_idle_art_47
+  - first:
+      213: 2026048304751547430
+    second: player_idle_art_48
+  - first:
+      213: -1771237107616894206
+    second: player_idle_art_49
+  - first:
+      213: -8429773785580170244
+    second: player_idle_art_50
+  - first:
+      213: -6806614819303239620
+    second: player_idle_art_51
+  - first:
+      213: 5367300560650672289
+    second: player_idle_art_52
+  - first:
+      213: 3840333349875895148
+    second: player_idle_art_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: player_idle_art_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 528
+        width: 191
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3441bdb9565674860800000000000000
+      internalID: 7514085990371890243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_1
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 527
+        width: 184
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa04b59c7648f7e0800000000000000
+      internalID: -1731556555822462290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_2
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 527
+        width: 215
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc28d57a05c778300800000000000000
+      internalID: 254308589816873677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_3
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 526
+        width: 200
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca0da8ebbc4de420800000000000000
+      internalID: 2660867324792081097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_4
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 528
+        width: 196
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54379ae3969462e0800000000000000
+      internalID: -2133414761426635682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_5
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 293
+        width: 212
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5845dde3ec3bad90800000000000000
+      internalID: -7085502639091922852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_6
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 291
+        width: 219
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd73e5247bf91e9b0800000000000000
+      internalID: -5052581697491683361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_7
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 291
+        width: 222
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4161c0a00490b10800000000000000
+      internalID: 1948158725711074541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_8
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 290
+        width: 206
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c604d198e4dffd70800000000000000
+      internalID: 9079209469146302147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_9
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 291
+        width: 220
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c166d268e74520c0800000000000000
+      internalID: -4601192380872891966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_10
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 60
+        width: 222
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98490888eb2d3d360800000000000000
+      internalID: 7193324745616561289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_11
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 61
+        width: 215
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033db33302a88f8b0800000000000000
+      internalID: -5118189105603423440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_12
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 58
+        width: 199
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2d2d8ed111c8c70800000000000000
+      internalID: 8974566977600410338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_13
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 60
+        width: 209
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd13d8daecd18130800000000000000
+      internalID: 3567375281072315893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_idle_art_14
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 58
+        width: 200
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95468c542eca49ff0800000000000000
+      internalID: -30209209651403687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f4f08d38927e27e4983adec6aac4d598
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      player_idle_art_0: 7514085990371890243
+      player_idle_art_1: -1731556555822462290
+      player_idle_art_10: 7193324745616561289
+      player_idle_art_11: -5118189105603423440
+      player_idle_art_12: 8974566977600410338
+      player_idle_art_13: 3567375281072315893
+      player_idle_art_14: -30209209651403687
+      player_idle_art_15: 5411004962772130207
+      player_idle_art_16: 2301417161553260418
+      player_idle_art_17: 1804568386507440879
+      player_idle_art_18: -924156752557700475
+      player_idle_art_19: -1759649653392178173
+      player_idle_art_2: 254308589816873677
+      player_idle_art_20: -4235358567463290804
+      player_idle_art_21: -7594804800742122743
+      player_idle_art_22: -6372396640802555071
+      player_idle_art_23: 6995630414858696066
+      player_idle_art_24: 8709560999910430690
+      player_idle_art_25: -3938992906379469296
+      player_idle_art_26: 8561419397363798844
+      player_idle_art_27: 7320557184761607911
+      player_idle_art_28: -8543269823589953159
+      player_idle_art_29: -9213171367574225436
+      player_idle_art_3: 2660867324792081097
+      player_idle_art_30: -5392261090186134684
+      player_idle_art_31: 7048632429891384161
+      player_idle_art_32: -930819219976596498
+      player_idle_art_33: -3660822450950536678
+      player_idle_art_34: 104224703113461293
+      player_idle_art_35: -7280698579552681442
+      player_idle_art_36: -7508484555200792173
+      player_idle_art_37: -3067512348178828765
+      player_idle_art_38: -2994196434405794646
+      player_idle_art_39: -709200618240736555
+      player_idle_art_4: -2133414761426635682
+      player_idle_art_40: -5664574792117004027
+      player_idle_art_41: -6093678470424070824
+      player_idle_art_42: -3589587337411781176
+      player_idle_art_43: 3276160479513233129
+      player_idle_art_44: 8666240474248863670
+      player_idle_art_45: -8319685744655196420
+      player_idle_art_46: 3130876437592172597
+      player_idle_art_47: -5553078239025991322
+      player_idle_art_48: 2026048304751547430
+      player_idle_art_49: -1771237107616894206
+      player_idle_art_5: -7085502639091922852
+      player_idle_art_50: -8429773785580170244
+      player_idle_art_51: -6806614819303239620
+      player_idle_art_52: 5367300560650672289
+      player_idle_art_53: 3840333349875895148
+      player_idle_art_6: -5052581697491683361
+      player_idle_art_7: 1948158725711074541
+      player_idle_art_8: 9079209469146302147
+      player_idle_art_9: -4601192380872891966
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

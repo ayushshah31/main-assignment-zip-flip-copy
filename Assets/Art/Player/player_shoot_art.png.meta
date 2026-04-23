@@ -1,0 +1,600 @@
+fileFormatVersion: 2
+guid: dfaa25dc4d134a84c853f2b7eca38101
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 117453869185925974
+    second: player_shoot_art_0
+  - first:
+      213: 7145710504673007101
+    second: player_shoot_art_1
+  - first:
+      213: -7457214358768505729
+    second: player_shoot_art_2
+  - first:
+      213: 7464844534195331759
+    second: player_shoot_art_3
+  - first:
+      213: -5855930016105085791
+    second: player_shoot_art_4
+  - first:
+      213: 8454608074864054116
+    second: player_shoot_art_5
+  - first:
+      213: -3251333214109394800
+    second: player_shoot_art_6
+  - first:
+      213: -5126818882920114972
+    second: player_shoot_art_7
+  - first:
+      213: -1307678137726880311
+    second: player_shoot_art_8
+  - first:
+      213: 1571167737869991504
+    second: player_shoot_art_9
+  - first:
+      213: 6289829972560288278
+    second: player_shoot_art_10
+  - first:
+      213: -2689897479878562349
+    second: player_shoot_art_11
+  - first:
+      213: -9221587532702027909
+    second: player_shoot_art_12
+  - first:
+      213: -4599868203302617513
+    second: player_shoot_art_13
+  - first:
+      213: -8591621500761664539
+    second: player_shoot_art_14
+  - first:
+      213: -4010852990983271279
+    second: player_shoot_art_15
+  - first:
+      213: -6416495154936403452
+    second: player_shoot_art_16
+  - first:
+      213: -8694752984316530893
+    second: player_shoot_art_17
+  - first:
+      213: -4583058890117671170
+    second: player_shoot_art_18
+  - first:
+      213: 3764112230566005143
+    second: player_shoot_art_19
+  - first:
+      213: -1846982708613312479
+    second: player_shoot_art_20
+  - first:
+      213: 5905825467541770253
+    second: player_shoot_art_21
+  - first:
+      213: 7720553981570648405
+    second: player_shoot_art_22
+  - first:
+      213: -7700797945197177622
+    second: player_shoot_art_23
+  - first:
+      213: 4199899724617744392
+    second: player_shoot_art_24
+  - first:
+      213: 3527320672242972739
+    second: player_shoot_art_25
+  - first:
+      213: 6251260123785269419
+    second: player_shoot_art_26
+  - first:
+      213: 216922404955161847
+    second: player_shoot_art_27
+  - first:
+      213: -2979572633286714603
+    second: player_shoot_art_28
+  - first:
+      213: 7847061603108508416
+    second: player_shoot_art_29
+  - first:
+      213: -2870075039762656127
+    second: player_shoot_art_30
+  - first:
+      213: -5801828418727083636
+    second: player_shoot_art_31
+  - first:
+      213: 6375937751243379923
+    second: player_shoot_art_32
+  - first:
+      213: 4686709287082477564
+    second: player_shoot_art_33
+  - first:
+      213: -2300977214531498255
+    second: player_shoot_art_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: player_shoot_art_0
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 527
+        width: 188
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6538256fba741a100800000000000000
+      internalID: 117453869185925974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_1
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 529
+        width: 187
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df5dfca28d9aa2360800000000000000
+      internalID: 7145710504673007101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_2
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 528
+        width: 190
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c29abfc07a28890800000000000000
+      internalID: -7457214358768505729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_3
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 527
+        width: 190
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2aa3cad84789760800000000000000
+      internalID: 7464844534195331759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_4
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 528
+        width: 223
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a442882dae8bbea0800000000000000
+      internalID: -5855930016105085791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_5
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 293
+        width: 213
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46fcb69ef3dc45570800000000000000
+      internalID: 8454608074864054116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_6
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 291
+        width: 198
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09894960ba1f0e2d0800000000000000
+      internalID: -3251333214109394800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_7
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 290
+        width: 199
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e418c79361e9d8b0800000000000000
+      internalID: -5126818882920114972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_8
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 292
+        width: 199
+        height: 167
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5be3089a13adde0800000000000000
+      internalID: -1307678137726880311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_9
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 291
+        width: 223
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e7b42bbb8edc510800000000000000
+      internalID: 1571167737869991504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_10
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 58
+        width: 275
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a9f0cf807f94750800000000000000
+      internalID: 6289829972560288278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_11
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 65
+        width: 259
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04a72c6e1b6f2274eb899d976fe4fab9
+      internalID: -2689897479878562349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_12
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 60
+        width: 259
+        height: 180
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c53bb244066329b449c5cbba844b9169
+      internalID: -9221587532702027909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_13
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 61
+        width: 192
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28e70bfaa9902f746a02ccff5ca86123
+      internalID: -4599868203302617513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_shoot_art_14
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 64
+        width: 244
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36c36e641f876d54fbf8a0fe2cf07240
+      internalID: -8591621500761664539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3c0334be20dbb5e41a45b6044ff25981
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      player_shoot_art_0: 117453869185925974
+      player_shoot_art_1: 7145710504673007101
+      player_shoot_art_10: 6289829972560288278
+      player_shoot_art_11: -2689897479878562349
+      player_shoot_art_12: -9221587532702027909
+      player_shoot_art_13: -4599868203302617513
+      player_shoot_art_14: -8591621500761664539
+      player_shoot_art_15: -4010852990983271279
+      player_shoot_art_16: -6416495154936403452
+      player_shoot_art_17: -8694752984316530893
+      player_shoot_art_18: -4583058890117671170
+      player_shoot_art_19: 3764112230566005143
+      player_shoot_art_2: -7457214358768505729
+      player_shoot_art_20: -1846982708613312479
+      player_shoot_art_21: 5905825467541770253
+      player_shoot_art_22: 7720553981570648405
+      player_shoot_art_23: -7700797945197177622
+      player_shoot_art_24: 4199899724617744392
+      player_shoot_art_25: 3527320672242972739
+      player_shoot_art_26: 6251260123785269419
+      player_shoot_art_27: 216922404955161847
+      player_shoot_art_28: -2979572633286714603
+      player_shoot_art_29: 7847061603108508416
+      player_shoot_art_3: 7464844534195331759
+      player_shoot_art_30: -2870075039762656127
+      player_shoot_art_31: -5801828418727083636
+      player_shoot_art_32: 6375937751243379923
+      player_shoot_art_33: 4686709287082477564
+      player_shoot_art_34: -2300977214531498255
+      player_shoot_art_4: -5855930016105085791
+      player_shoot_art_5: 8454608074864054116
+      player_shoot_art_6: -3251333214109394800
+      player_shoot_art_7: -5126818882920114972
+      player_shoot_art_8: -1307678137726880311
+      player_shoot_art_9: 1571167737869991504
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

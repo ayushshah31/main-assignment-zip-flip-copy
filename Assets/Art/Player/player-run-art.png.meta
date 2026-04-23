@@ -1,0 +1,636 @@
+fileFormatVersion: 2
+guid: 128cbc7896526f84eb69580e182cd5f9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 69440174390002030
+    second: player-run-art_0
+  - first:
+      213: -5730401683503081605
+    second: player-run-art_1
+  - first:
+      213: 2857100984459657156
+    second: player-run-art_2
+  - first:
+      213: -6129627573704119910
+    second: player-run-art_3
+  - first:
+      213: 2670993399386433941
+    second: player-run-art_4
+  - first:
+      213: -5317643129483440383
+    second: player-run-art_5
+  - first:
+      213: -4724560552069080553
+    second: player-run-art_6
+  - first:
+      213: 2771562239668147289
+    second: player-run-art_7
+  - first:
+      213: 4487462427398255689
+    second: player-run-art_8
+  - first:
+      213: 4973902269404554022
+    second: player-run-art_9
+  - first:
+      213: 1864642099769894224
+    second: player-run-art_10
+  - first:
+      213: 9204291869437214643
+    second: player-run-art_11
+  - first:
+      213: 223075727205782694
+    second: player-run-art_12
+  - first:
+      213: 5282204365115659709
+    second: player-run-art_13
+  - first:
+      213: -7111434646163558905
+    second: player-run-art_14
+  - first:
+      213: -2938184360168563045
+    second: player-run-art_15
+  - first:
+      213: 9717508742903730
+    second: player-run-art_16
+  - first:
+      213: 8010967347060847641
+    second: player-run-art_17
+  - first:
+      213: -6808340937872604934
+    second: player-run-art_18
+  - first:
+      213: 5336035374972877872
+    second: player-run-art_19
+  - first:
+      213: -8072890964821086351
+    second: player-run-art_20
+  - first:
+      213: 3583157446923448295
+    second: player-run-art_21
+  - first:
+      213: -7350984982874721211
+    second: player-run-art_22
+  - first:
+      213: -5190235121750018829
+    second: player-run-art_23
+  - first:
+      213: 7889339169231405943
+    second: player-run-art_24
+  - first:
+      213: -577284032326630936
+    second: player-run-art_25
+  - first:
+      213: -8778948033982453757
+    second: player-run-art_26
+  - first:
+      213: 5338693719636106135
+    second: player-run-art_27
+  - first:
+      213: 3393203916463626956
+    second: player-run-art_28
+  - first:
+      213: 6150436948064036329
+    second: player-run-art_29
+  - first:
+      213: 1536174417552534462
+    second: player-run-art_30
+  - first:
+      213: -7942910329774873787
+    second: player-run-art_31
+  - first:
+      213: -4609178843859386008
+    second: player-run-art_32
+  - first:
+      213: -745661174112655653
+    second: player-run-art_33
+  - first:
+      213: -8892421805690688859
+    second: player-run-art_34
+  - first:
+      213: 7084702627221147669
+    second: player-run-art_35
+  - first:
+      213: -8433594628270309472
+    second: player-run-art_36
+  - first:
+      213: -4298522896956528549
+    second: player-run-art_37
+  - first:
+      213: 6608007332741623346
+    second: player-run-art_38
+  - first:
+      213: -7968273857226185292
+    second: player-run-art_39
+  - first:
+      213: -7950669297316171753
+    second: player-run-art_40
+  - first:
+      213: 5822859602407083937
+    second: player-run-art_41
+  - first:
+      213: 8301385058039010026
+    second: player-run-art_42
+  - first:
+      213: 8990977310351949727
+    second: player-run-art_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: player-run-art_0
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 529
+        width: 196
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6148af7873b6f000800000000000000
+      internalID: 69440174390002030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_1
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 524
+        width: 211
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b779f72a7068970b0800000000000000
+      internalID: -5730401683503081605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_2
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 300
+        width: 230
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cff222353676a720800000000000000
+      internalID: 2857100984459657156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_4
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 531
+        width: 217
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59967df5856411520800000000000000
+      internalID: 2670993399386433941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_5
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 527
+        width: 246
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10fc7d07fbfe336b0800000000000000
+      internalID: -5317643129483440383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_6
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 527
+        width: 215
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a591ea53dfe6eb0800000000000000
+      internalID: -4724560552069080553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_13
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 291
+        width: 224
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db59cbd32e82e4940800000000000000
+      internalID: 5282204365115659709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_16
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 293
+        width: 228
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7f8b0d506822000800000000000000
+      internalID: 9717508742903730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_19
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 292
+        width: 216
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c3d2ae6e76d0a40800000000000000
+      internalID: 5336035374972877872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_20
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 291
+        width: 220
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17fe063807457ff80800000000000000
+      internalID: -8072890964821086351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_28
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 63
+        width: 215
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca574bebf4171f20800000000000000
+      internalID: 3393203916463626956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_31
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 59
+        width: 214
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543ecfe632d15c190800000000000000
+      internalID: -7942910329774873787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_33
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 63
+        width: 230
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6e632ec11e6a5f0800000000000000
+      internalID: -745661174112655653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_34
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 60
+        width: 220
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa6ed65b75c79480800000000000000
+      internalID: -8892421805690688859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-run-art_35
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 58
+        width: 203
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5101bcac08be15260800000000000000
+      internalID: 7084702627221147669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3f4d39f23d1abcf438cade9872f257e0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      player-run-art_0: 69440174390002030
+      player-run-art_1: -5730401683503081605
+      player-run-art_10: 1864642099769894224
+      player-run-art_11: 9204291869437214643
+      player-run-art_12: 223075727205782694
+      player-run-art_13: 5282204365115659709
+      player-run-art_14: -7111434646163558905
+      player-run-art_15: -2938184360168563045
+      player-run-art_16: 9717508742903730
+      player-run-art_17: 8010967347060847641
+      player-run-art_18: -6808340937872604934
+      player-run-art_19: 5336035374972877872
+      player-run-art_2: 2857100984459657156
+      player-run-art_20: -8072890964821086351
+      player-run-art_21: 3583157446923448295
+      player-run-art_22: -7350984982874721211
+      player-run-art_23: -5190235121750018829
+      player-run-art_24: 7889339169231405943
+      player-run-art_25: -577284032326630936
+      player-run-art_26: -8778948033982453757
+      player-run-art_27: 5338693719636106135
+      player-run-art_28: 3393203916463626956
+      player-run-art_29: 6150436948064036329
+      player-run-art_3: -6129627573704119910
+      player-run-art_30: 1536174417552534462
+      player-run-art_31: -7942910329774873787
+      player-run-art_32: -4609178843859386008
+      player-run-art_33: -745661174112655653
+      player-run-art_34: -8892421805690688859
+      player-run-art_35: 7084702627221147669
+      player-run-art_36: -8433594628270309472
+      player-run-art_37: -4298522896956528549
+      player-run-art_38: 6608007332741623346
+      player-run-art_39: -7968273857226185292
+      player-run-art_4: 2670993399386433941
+      player-run-art_40: -7950669297316171753
+      player-run-art_41: 5822859602407083937
+      player-run-art_42: 8301385058039010026
+      player-run-art_43: 8990977310351949727
+      player-run-art_5: -5317643129483440383
+      player-run-art_6: -4724560552069080553
+      player-run-art_7: 2771562239668147289
+      player-run-art_8: 4487462427398255689
+      player-run-art_9: 4973902269404554022
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
