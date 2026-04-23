@@ -3223,7 +3223,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: doorType
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: noButton
@@ -3239,7 +3239,7 @@ PrefabInstance:
       objectReference: {fileID: 614145863}
     - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: hasBeenUsed
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6070403712060179070, guid: d97036ff747c4174892df40b66cad58f, type: 3}
       propertyPath: confirmPanel

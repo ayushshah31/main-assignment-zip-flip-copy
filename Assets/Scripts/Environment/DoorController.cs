@@ -10,7 +10,8 @@ public class DoorController : MonoBehaviour
     {
         Bonus,
         NextLevel,
-        Tutorial
+        Tutorial,
+        Final
     }
 
     public static DoorController currentBonusDoor;
@@ -38,6 +39,9 @@ public class DoorController : MonoBehaviour
 
     private bool playerInside = false;
     private bool promptShowing = false;
+
+    [Header("GameCompletedMenu UI")]
+    public GameObject GameCompletedMenu;
 
 
     void Start()
@@ -79,9 +83,7 @@ public class DoorController : MonoBehaviour
         if (keyInventory.currentKeys < keyCost)
         {
             int keysNeeded = keyCost - keyInventory.currentKeys;
-
             StartCoroutine(ShowBonusMessage("Not enough keys to Open the Door. You need " + keysNeeded + " more key(s)."));
-
             return;
         }
 
@@ -165,6 +167,15 @@ public class DoorController : MonoBehaviour
         if (!keyInventory.SpendKeys(keyCost))
         {
             HideConfirm();
+            return;
+        }
+
+        // NEW: handle Final door type
+        if (doorType == DoorType.Final)
+        {
+            HideConfirm();
+            Time.timeScale = 0;
+            GameCompletedMenu.SetActive(true);
             return;
         }
 
