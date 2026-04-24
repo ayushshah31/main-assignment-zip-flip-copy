@@ -1685,10 +1685,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Right Click - Shoot Webs.
+  m_text: 'Left/Right-click to Shoot Webs.
 
 
-    Press S to Fall.'
+    Press S to Drop.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 73dd0d6e2c216ea449a66b7db13ae8b2, type: 2}
   m_sharedMaterial: {fileID: -1863140128036607352, guid: 73dd0d6e2c216ea449a66b7db13ae8b2, type: 2}
@@ -1715,7 +1715,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 53.8
+  m_fontSize: 43.8
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
