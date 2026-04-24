@@ -62,7 +62,7 @@ public class MinimapSetup
         containerRect.anchorMax = new Vector2(1, 0);
         containerRect.pivot = new Vector2(1, 0);
         containerRect.anchoredPosition = new Vector2(-15, 15);
-        containerRect.sizeDelta = new Vector2(300, 300);
+        containerRect.sizeDelta = new Vector2(400, 400);
 
         // Add border background (dark outline)
         Image borderImg = container.AddComponent<Image>();
