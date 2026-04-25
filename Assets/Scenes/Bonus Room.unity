@@ -12912,16 +12912,20 @@ PrefabInstance:
       value: background
       objectReference: {fileID: 0}
     - target: {fileID: 6285020865411766623, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.710143
+      objectReference: {fileID: 0}
+    - target: {fileID: 6285020865411766623, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3.8574243
+      value: 3.8499575
       objectReference: {fileID: 0}
     - target: {fileID: 6285020865411766623, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.1
+      value: 0.5118
       objectReference: {fileID: 0}
     - target: {fileID: 6285020865411766623, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.7199
+      value: 2.6911
       objectReference: {fileID: 0}
     - target: {fileID: 6285020865411766623, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
       propertyPath: m_LocalPosition.z
