@@ -2173,6 +2173,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4414663550640357240, guid: 786934e3d5700af49af6154ab273b745, type: 3}
+      propertyPath: totalKeysInLevel
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7971557636835877534, guid: 786934e3d5700af49af6154ab273b745, type: 3}
       propertyPath: m_Name
       value: KeyManager
