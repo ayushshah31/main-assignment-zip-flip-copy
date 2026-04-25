@@ -1586,14 +1586,6 @@ PrefabInstance:
       value: background
       objectReference: {fileID: 0}
     - target: {fileID: 6285020865411766623, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.0239534
-      objectReference: {fileID: 0}
-    - target: {fileID: 6285020865411766623, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.8126988
-      objectReference: {fileID: 0}
-    - target: {fileID: 6285020865411766623, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.9528
       objectReference: {fileID: 0}
@@ -1632,34 +1624,6 @@ PrefabInstance:
     - target: {fileID: 6285020865411766623, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8532908961629614040, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
-      propertyPath: m_Size.x
-      value: 13.76
-      objectReference: {fileID: 0}
-    - target: {fileID: 8532908961629614040, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
-      propertyPath: m_Size.y
-      value: 7.68
-      objectReference: {fileID: 0}
-    - target: {fileID: 8532908961629614040, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -3640133645709036701, guid: 0b6a8c31cdd78a644bb4748eecea1a3b, type: 3}
-    - target: {fileID: 8532908961629614040, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
-      propertyPath: m_Color.b
-      value: 0.7056604
-      objectReference: {fileID: 0}
-    - target: {fileID: 8532908961629614040, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
-      propertyPath: m_Color.g
-      value: 0.69375145
-      objectReference: {fileID: 0}
-    - target: {fileID: 8532908961629614040, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
-      propertyPath: m_Color.r
-      value: 0.6750374
-      objectReference: {fileID: 0}
-    - target: {fileID: 8532908961629614040, guid: 8855cd8211c8b004d878b998d450d38c, type: 3}
-      propertyPath: m_WasSpriteAssigned
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
