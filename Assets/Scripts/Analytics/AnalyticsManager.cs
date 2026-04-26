@@ -20,6 +20,10 @@ public class AnalyticsManager : MonoBehaviour
     public static bool exitReached = false;
     public static int websBroken = 0;
     public static float totalTimePlayed = 0f;
+    public static int failedWebAttempts = 0;
+
+    // --- Checkpoint Metric ---
+    public static HashSet<string> checkpointsReached = new HashSet<string>();
 
     // --- Heatmap Position Lists ---
     public static List<string> deathPositions        = new List<string>();
@@ -60,6 +64,15 @@ public class AnalyticsManager : MonoBehaviour
         return list.Count > 0 ? string.Join("|", list) : "none";
     }
 
+    public static string GetCheckpointString()
+    {
+        string[] levels = { "Level 0", "Level 1", "Level 2" };
+        List<string> results = new List<string>();
+        foreach (string level in levels)
+            results.Add(checkpointsReached.Contains(level) ? "True" : "False");
+        return string.Join(",", results);
+    }
+
     public void Send()
     {
         StartCoroutine(Post(
@@ -70,6 +83,7 @@ public class AnalyticsManager : MonoBehaviour
             keysCollected.ToString(),
             bonusRoomEntered.ToString(),
             exitReached.ToString(),
+            failedWebAttempts.ToString(),
             websBroken.ToString(),
             ((int)totalTimePlayed).ToString(),
             coinsCollected.ToString(),
@@ -77,7 +91,8 @@ public class AnalyticsManager : MonoBehaviour
             JoinList(monsterDeathPositions),
             JoinList(lavaDeathPositions),
             JoinList(keyPositions),
-            JoinList(webBrokenPositions)
+            JoinList(webBrokenPositions),
+            GetCheckpointString()
         ));
     }
 
@@ -85,7 +100,8 @@ public class AnalyticsManager : MonoBehaviour
         string sessionID, string death, string monsterDeath, string lavaDeath,
         string keys, string bonusRoom, string exit, string webs, string timePlayed,
         string coins, string deathPos, string monsterPos, string lavaPos,
-        string keyPos, string webPos)
+        string keyPos, string webPos, string failedWebs,
+        string checkpoints)
     {
         WWWForm form = new WWWForm();
         form.AddField("entry.894721161",  sessionID);
@@ -103,6 +119,8 @@ public class AnalyticsManager : MonoBehaviour
         form.AddField("entry.1369994740", lavaPos);
         form.AddField("entry.1331053410", keyPos);
         form.AddField("entry.1512185754", webPos);
+        form.AddField("entry.1116765527", failedWebs);
+        form.AddField("entry.1280214844", checkpoints);
 
         using (UnityWebRequest www = UnityWebRequest.Post(URL, form))
         {
@@ -130,5 +148,7 @@ public class AnalyticsManager : MonoBehaviour
         lavaDeathPositions.Clear();
         keyPositions.Clear();
         webBrokenPositions.Clear();
+        failedWebAttempts = 0;
+        checkpointsReached.Clear();
     }
 }

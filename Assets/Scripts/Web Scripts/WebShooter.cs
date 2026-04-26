@@ -433,7 +433,8 @@ public class WebShooter : MonoBehaviour
 
         if (!shootFlag)
         {
-            
+            if (context.performed)
+                AnalyticsManager.failedWebAttempts++;
             return;
         }
 
@@ -501,7 +502,11 @@ public class WebShooter : MonoBehaviour
             break;
         }
 
-        if (!found) return;
+        if (!found)
+        {
+            AnalyticsManager.failedWebAttempts++; // counted valid attempt but no surface found
+            return;
+        }
 
         float offset = 0.02f;
         Vector2 hitPoint = validHit.point + direction * offset;

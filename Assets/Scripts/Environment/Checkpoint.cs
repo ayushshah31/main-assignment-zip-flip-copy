@@ -42,6 +42,8 @@ public class Checkpoint : MonoBehaviour
         playerHealth.SetCheckpoint(transform.position, checkpointIndex);
 
         isActivated = true;
+        string currentLevel = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        AnalyticsManager.checkpointsReached.Add(currentLevel);
         if (sr != null) sr.color = activeColor;
 
         if (messagePopUp != null)
