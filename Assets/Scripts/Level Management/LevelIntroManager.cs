@@ -104,10 +104,11 @@ public class LevelIntroManager : MonoBehaviour
         yield return HoldOrSkip(holdDuration);
         if (skipped) { FinishIntro(player); yield break; }
 
-        // Phase 2: Pan to NextLevel doors
+        // Phase 2: Pan to exit doors (NextLevel for Levels 0/1, Final for Level 2)
         foreach (DoorController door in doors)
         {
-            if (door.doorType != DoorController.DoorType.NextLevel) continue;
+            if (door.doorType != DoorController.DoorType.NextLevel
+                && door.doorType != DoorController.DoorType.Final) continue;
 
             ShowLabel("Exit Door");
             Vector3 doorPos = new Vector3(door.transform.position.x, door.transform.position.y, -10f);
